@@ -1,0 +1,3315 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 Cyber Security Virtual Lab</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================ */
+        /* GLOBAL RESET & BASE */
+        /* ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #111827;
+            --bg-card: #1a2332;
+            --bg-hover: #253141;
+            --text-primary: #e8edf5;
+            --text-secondary: #c5d5e8;
+            --text-muted: #8895a7;
+            --border-color: #2d3a4f;
+            --accent-blue: #00d4ff;
+            --accent-purple: #7b61ff;
+            --accent-green: #34d399;
+            --accent-yellow: #fbbf24;
+            --accent-red: #f87171;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            --radius: 12px;
+            --radius-lg: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --sidebar-width: 260px;
+            --font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            font-size: 16px;
+        }
+
+        /* ============================================ */
+        /* SCROLLBAR */
+        /* ============================================ */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--bg-hover);
+        }
+
+        /* ============================================ */
+        /* LOADING SCREEN */
+        /* ============================================ */
+        #loadingScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .loader-wrapper {
+            text-align: center;
+        }
+
+        .loader-ring {
+            width: 70px;
+            height: 70px;
+            border: 4px solid var(--bg-card);
+            border-top: 4px solid var(--accent-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loader-content h1 {
+            font-size: 3rem;
+            margin-bottom: 4px;
+        }
+        .loader-content h2 {
+            color: var(--accent-blue);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .loader-content p {
+            color: var(--text-muted);
+            margin: 4px 0 12px;
+            font-size: 0.95rem;
+        }
+
+        .loader-bar {
+            width: 220px;
+            height: 5px;
+            background: var(--bg-card);
+            border-radius: 10px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        .loader-progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        /* ============================================ */
+        /* PAGE WRAPPER */
+        /* ============================================ */
+        .page-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 28px 40px;
+        }
+
+        /* ============================================ */
+        /* TOP HEADER */
+        /* ============================================ */
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 0 26px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-main {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+        .logo-main i {
+            color: var(--accent-blue);
+            font-size: 1.5rem;
+        }
+        .logo-main span {
+            color: var(--accent-blue);
+        }
+
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        .breadcrumb span {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .header-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        .status-dot.online {
+            background: var(--accent-green);
+            animation: pulse-dot 2s infinite;
+        }
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        .header-time {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            color: var(--accent-blue);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .vpn-selector {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-primary);
+            padding: 4px 14px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+        .vpn-selector i {
+            color: var(--accent-blue);
+            font-size: 0.9rem;
+        }
+        .vpn-selector select {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-family: var(--font-family);
+            font-size: 0.8rem;
+            font-weight: 500;
+            outline: none;
+            cursor: pointer;
+        }
+        .vpn-selector select option {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        /* ============================================ */
+        /* NAVIGATION TABS */
+        /* ============================================ */
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            background: var(--bg-secondary);
+            padding: 8px 14px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            margin-bottom: 32px;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-family);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-tab:hover {
+            background: var(--bg-card);
+            color: var(--text-secondary);
+        }
+
+        .nav-tab.active {
+            background: var(--bg-card);
+            color: var(--accent-blue);
+            border: 1px solid var(--border-color);
+        }
+
+        .nav-tab i {
+            font-size: 1rem;
+        }
+
+        /* ============================================ */
+        /* PAGE CONTENT */
+        /* ============================================ */
+        .page-content {
+            display: none;
+            animation: fadeSlide 0.4s ease;
+        }
+        .page-content.active {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-header {
+            margin-bottom: 28px;
+        }
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+        .page-header h1 i {
+            margin-right: 12px;
+        }
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-top: 4px;
+        }
+
+        /* ============================================ */
+        /* PAGE 1: OVERVIEW */
+        /* ============================================ */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            padding: 20px 22px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            transition: var(--transition);
+        }
+        .stat-card:hover {
+            border-color: var(--bg-hover);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .stat-info {
+            display: flex;
+            flex-direction: column;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px;
+        }
+
+        .feature-card {
+            background: var(--bg-secondary);
+            padding: 24px 20px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+        .feature-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin: 0 auto 14px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+        .feature-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .feature-tag {
+            font-size: 0.65rem;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 30px;
+            background: var(--bg-card);
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ============================================ */
+        /* PAGE 2: CIA TRIAD */
+        /* ============================================ */
+        .cia-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 22px;
+            margin-bottom: 22px;
+        }
+
+        .cia-card {
+            background: var(--bg-secondary);
+            padding: 22px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .cia-card:hover {
+            border-color: var(--bg-hover);
+            transform: translateY(-4px);
+        }
+
+        .cia-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 8px;
+        }
+        .cia-icon {
+            font-size: 2rem;
+        }
+        .cia-header h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .cia-badge {
+            font-size: 0.6rem;
+            font-weight: 600;
+            padding: 2px 12px;
+            border-radius: 30px;
+            background: var(--bg-card);
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-left: auto;
+        }
+
+        .cia-card>p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .cia-demo {
+            background: var(--bg-primary);
+            padding: 14px 18px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .demo-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .demo-label {
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        .demo-value {
+            font-family: 'Courier New', monospace;
+            color: var(--accent-blue);
+            font-size: 0.9rem;
+            flex: 1;
+            min-width: 60px;
+        }
+        .demo-value.hash {
+            font-size: 0.75rem;
+        }
+
+        .demo-btn {
+            background: var(--bg-card);
+            border: none;
+            color: var(--text-secondary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.85rem;
+        }
+        .demo-btn:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .demo-status {
+            margin-top: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .status-protected {
+            color: var(--accent-green);
+        }
+        .status-verified {
+            color: var(--accent-green);
+        }
+        .status-online {
+            color: var(--accent-green);
+        }
+        .status-exposed {
+            color: var(--accent-red);
+        }
+        .status-broken {
+            color: var(--accent-red);
+        }
+        .status-offline {
+            color: var(--accent-red);
+        }
+
+        .cia-explanation {
+            background: var(--bg-secondary);
+            padding: 22px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+        }
+        .explanation-content {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        .explanation-content h4 {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+        .explanation-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ============================================ */
+        /* PAGE 3: RISK */
+        /* ============================================ */
+        .risk-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 22px;
+        }
+        @media (max-width: 992px) {
+            .risk-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .risk-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .risk-section {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .risk-section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .risk-section-header i {
+            font-size: 1.3rem;
+        }
+        .risk-section-header h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .risk-hint {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-left: auto;
+            font-weight: 500;
+        }
+
+        .risk-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .risk-btn {
+            padding: 7px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: var(--transition);
+            font-family: var(--font-family);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .risk-btn:hover {
+            border-color: var(--bg-hover);
+            background: var(--bg-card);
+        }
+        .risk-btn i {
+            font-size: 0.85rem;
+        }
+
+        .asset-btn.active {
+            border-color: var(--accent-green);
+            background: rgba(52, 211, 153, 0.15);
+            color: var(--accent-green);
+        }
+        .threat-btn.active {
+            border-color: var(--accent-red);
+            background: rgba(248, 113, 113, 0.15);
+            color: var(--accent-red);
+        }
+        .vuln-btn.active {
+            border-color: var(--accent-yellow);
+            background: rgba(251, 191, 36, 0.15);
+            color: var(--accent-yellow);
+        }
+
+        .risk-display {
+            margin-top: 10px;
+            padding: 10px 16px;
+            background: var(--bg-primary);
+            border-radius: var(--radius);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+        }
+        .risk-display .placeholder {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .risk-result-panel {
+            background: var(--bg-secondary);
+            padding: 28px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .risk-result-header {
+            width: 100%;
+            margin-bottom: 18px;
+        }
+        .risk-result-header h3 {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+        }
+        .risk-formula {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .risk-meter {
+            width: 100%;
+            height: 26px;
+            background: var(--bg-primary);
+            border-radius: 30px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .risk-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-green), var(--accent-yellow), var(--accent-red));
+            transition: width 0.6s ease;
+            border-radius: 30px;
+            width: 0%;
+        }
+
+        .risk-score-display {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            margin: 10px 0;
+        }
+        .risk-number {
+            font-size: 3.2rem;
+            font-weight: 900;
+            color: var(--text-primary);
+        }
+        .risk-total {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+        }
+
+        .risk-message {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 6px 0 12px;
+        }
+
+        .risk-level-indicator {
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        /* ============================================ */
+        /* PAGE 4: NETWORK */
+        /* ============================================ */
+        .network-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+        @media (max-width: 768px) {
+            .network-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .network-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 28px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .net-node {
+            padding: 14px 24px;
+            border-radius: var(--radius);
+            border: 2px solid var(--border-color);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            min-width: 150px;
+            background: var(--bg-primary);
+            width: 100%;
+            max-width: 260px;
+        }
+        .net-node:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-blue);
+        }
+        .net-node i {
+            font-size: 1.8rem;
+            display: block;
+        }
+        .net-label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: block;
+        }
+        .net-badge {
+            font-size: 0.55rem;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .net-badge.danger {
+            background: var(--accent-red);
+            color: #0b0e17;
+        }
+        .net-badge.success {
+            background: var(--accent-green);
+            color: #0b0e17;
+        }
+        .net-badge.warning {
+            background: var(--accent-yellow);
+            color: #0b0e17;
+        }
+        .net-badge.info {
+            background: var(--accent-blue);
+            color: #0b0e17;
+        }
+
+        .net-node.external {
+            border-color: var(--accent-red);
+        }
+        .net-node.external i {
+            color: var(--accent-red);
+        }
+        .net-node.internal {
+            border-color: var(--accent-green);
+        }
+        .net-node.internal i {
+            color: var(--accent-green);
+        }
+        .net-node.dmz {
+            border-color: var(--accent-yellow);
+        }
+        .net-node.dmz i {
+            color: var(--accent-yellow);
+        }
+        .net-node.firewall {
+            border-color: var(--accent-blue);
+        }
+        .net-node.firewall i {
+            color: var(--accent-blue);
+        }
+
+        .net-services {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+        .net-services span {
+            font-size: 0.55rem;
+            background: var(--bg-card);
+            padding: 3px 10px;
+            border-radius: 20px;
+            color: var(--text-muted);
+        }
+
+        .net-arrow {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+        }
+
+        .network-explanation {
+            background: var(--bg-secondary);
+            padding: 22px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        /* ============================================ */
+        /* PAGE 5: TOOLS */
+        /* ============================================ */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 22px;
+        }
+
+        .tool-card {
+            background: var(--bg-secondary);
+            padding: 22px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+        .tool-card:hover {
+            border-color: var(--bg-hover);
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+        .tool-header i {
+            color: var(--accent-blue);
+            font-size: 1.3rem;
+        }
+        .tool-header h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .tool-badge {
+            font-size: 0.6rem;
+            font-weight: 600;
+            padding: 3px 12px;
+            border-radius: 30px;
+            background: var(--bg-card);
+            color: var(--text-muted);
+            margin-left: auto;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tool-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .tool-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .tool-input {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-family: var(--font-family);
+            flex: 1;
+            min-width: 120px;
+            font-size: 0.9rem;
+            outline: none;
+            transition: var(--transition);
+        }
+        .tool-input:focus {
+            border-color: var(--accent-blue);
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-family: var(--font-family);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            background: transparent;
+            color: var(--text-secondary);
+        }
+        .btn:hover {
+            border-color: var(--bg-hover);
+            background: var(--bg-card);
+            transform: scale(1.02);
+        }
+        .btn.primary {
+            background: var(--accent-blue);
+            color: #0b0e17;
+            border-color: var(--accent-blue);
+        }
+        .btn.primary:hover {
+            background: #00e5ff;
+            border-color: #00e5ff;
+        }
+        .btn.secondary {
+            background: var(--bg-card);
+            color: var(--text-secondary);
+        }
+
+        .port-results {
+            background: var(--bg-primary);
+            border-radius: var(--radius);
+            padding: 12px;
+            max-height: 130px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+        }
+        .port-item {
+            padding: 5px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        .port-item:last-child {
+            border-bottom: none;
+        }
+        .placeholder-text {
+            color: var(--text-muted);
+        }
+
+        .packet-log {
+            background: var(--bg-primary);
+            padding: 12px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            font-family: 'Courier New', monospace;
+            font-size: 0.7rem;
+            max-height: 130px;
+            overflow-y: auto;
+        }
+        .packet-entry {
+            padding: 4px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .packet-entry:last-child {
+            border-bottom: none;
+        }
+        .packet-entry .time {
+            color: var(--text-muted);
+        }
+
+        .tool-info {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+        .info-tag {
+            font-size: 0.65rem;
+            background: var(--bg-card);
+            padding: 4px 12px;
+            border-radius: 20px;
+            color: var(--text-muted);
+        }
+
+        .firewall-rules {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0;
+        }
+        .rule-tag {
+            padding: 5px 14px;
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-card);
+        }
+        .rule-tag.allow {
+            border-color: var(--accent-green);
+        }
+        .rule-tag.allow i {
+            color: var(--accent-green);
+        }
+        .rule-tag.deny {
+            border-color: var(--accent-red);
+        }
+        .rule-tag.deny i {
+            color: var(--accent-red);
+        }
+        .rule-tag .close {
+            color: var(--accent-red);
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .state-table {
+            background: var(--bg-primary);
+            padding: 10px 14px;
+            border-radius: var(--radius);
+            font-family: 'Courier New', monospace;
+            font-size: 0.65rem;
+            margin-top: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .ids-alerts {
+            margin: 10px 0;
+            max-height: 130px;
+            overflow-y: auto;
+        }
+        .ids-alert {
+            padding: 10px 14px;
+            border-radius: var(--radius);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 0.85rem;
+        }
+        .ids-alert.critical {
+            background: rgba(248, 113, 113, 0.1);
+            border-left: 4px solid var(--accent-red);
+        }
+        .ids-alert.high {
+            background: rgba(251, 191, 36, 0.1);
+            border-left: 4px solid var(--accent-yellow);
+        }
+        .ids-alert.medium {
+            background: rgba(96, 165, 250, 0.1);
+            border-left: 4px solid var(--accent-blue);
+        }
+        .ids-alert .alert-icon {
+            font-size: 1.1rem;
+        }
+        .ids-alert.critical .alert-icon {
+            color: var(--accent-red);
+        }
+        .ids-alert.high .alert-icon {
+            color: var(--accent-yellow);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 30px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .badge.critical {
+            background: var(--accent-red);
+            color: #0b0e17;
+        }
+        .badge.high {
+            background: var(--accent-yellow);
+            color: #0b0e17;
+        }
+        .badge.medium {
+            background: var(--accent-blue);
+            color: #0b0e17;
+        }
+
+        .detection-types {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .detection-type {
+            font-size: 0.7rem;
+            padding: 4px 14px;
+            border-radius: 20px;
+            background: var(--bg-card);
+            color: var(--text-muted);
+            border: 1px solid transparent;
+        }
+        .detection-type.active {
+            border-color: var(--accent-blue);
+            color: var(--text-secondary);
+        }
+
+        /* ============================================ */
+        /* PAGE 6: ATTACKS */
+        /* ============================================ */
+        .attacks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .attack-card {
+            background: var(--bg-secondary);
+            padding: 18px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .attack-card:hover {
+            border-color: var(--accent-red);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .attack-icon {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+        .attack-card h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .attack-severity {
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .attack-severity.critical {
+            background: var(--accent-red);
+            color: #0b0e17;
+        }
+        .attack-severity.high {
+            background: var(--accent-yellow);
+            color: #0b0e17;
+        }
+        .attack-severity.medium {
+            background: var(--accent-blue);
+            color: #0b0e17;
+        }
+
+        .attack-detail {
+            background: var(--bg-secondary);
+            padding: 22px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .attack-detail-placeholder {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        .attack-detail-placeholder i {
+            color: var(--text-muted);
+            font-size: 1.6rem;
+        }
+        .attack-detail-placeholder h4 {
+            color: var(--text-primary);
+            font-size: 1.05rem;
+        }
+        .attack-detail-placeholder p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ============================================ */
+        /* PAGE 7: QUIZ (only quiz) */
+        /* ============================================ */
+        .quiz-full {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quiz-card {
+            background: var(--bg-secondary);
+            padding: 28px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .quiz-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .quiz-btn {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 10px 18px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            text-align: left;
+            font-family: var(--font-family);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+        .quiz-btn:hover {
+            border-color: var(--bg-hover);
+            background: var(--bg-card);
+        }
+        .quiz-btn.correct {
+            border-color: var(--accent-green);
+            background: rgba(52, 211, 153, 0.15);
+            color: var(--accent-green);
+        }
+        .quiz-btn.wrong {
+            border-color: var(--accent-red);
+            background: rgba(248, 113, 113, 0.15);
+            color: var(--accent-red);
+        }
+
+        .quiz-result {
+            margin: 8px 0;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .quiz-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .quiz-score {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        .quiz-score span {
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
+        /* ============================================ */
+        /* PAGE 8: LABS (Encryption, WiFi, Tips) */
+        /* ============================================ */
+        .labs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 22px;
+        }
+
+        .lab-card {
+            background: var(--bg-secondary);
+            padding: 22px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+        }
+        .lab-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .lab-card-header i {
+            color: var(--accent-blue);
+            font-size: 1.3rem;
+        }
+        .lab-card-header h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .encryption-demo {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .encryption-input {
+            display: flex;
+            gap: 10px;
+        }
+        .encryption-result {
+            background: var(--bg-primary);
+            padding: 14px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+        .result-row {
+            display: flex;
+            gap: 10px;
+            padding: 4px 0;
+            font-size: 0.9rem;
+        }
+        .result-label {
+            font-weight: 500;
+            color: var(--text-muted);
+            min-width: 90px;
+        }
+        .result-value {
+            color: var(--text-secondary);
+            font-family: 'Courier New', monospace;
+        }
+        .result-value.cipher {
+            color: var(--accent-yellow);
+        }
+
+        .wifi-methods {
+            display: grid;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .wifi-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 16px;
+            background: var(--bg-primary);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+        .wifi-item:hover {
+            border-color: var(--bg-hover);
+        }
+        .wifi-name {
+            font-weight: 700;
+            color: var(--text-primary);
+            min-width: 55px;
+        }
+        .wifi-status {
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .wifi-status.insecure {
+            background: var(--accent-red);
+            color: #0b0e17;
+        }
+        .wifi-status.weak {
+            background: var(--accent-yellow);
+            color: #0b0e17;
+        }
+        .wifi-status.secure {
+            background: var(--accent-green);
+            color: #0b0e17;
+        }
+        .wifi-detail {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-left: auto;
+        }
+
+        .wifi-result {
+            padding: 14px;
+            background: var(--bg-primary);
+            border-radius: var(--radius);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            min-height: 70px;
+        }
+
+        .tip-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .tip {
+            padding: 8px 14px;
+            background: var(--bg-primary);
+            border-radius: var(--radius);
+            font-size: 0.9rem;
+            border-left: 3px solid var(--accent-blue);
+        }
+
+        /* ============================================ */
+        /* QUIZ RESULT OVERLAY */
+        /* ============================================ */
+        .quiz-result-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9998;
+            animation: fadeIn 0.5s ease;
+        }
+        .quiz-result-overlay.show {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .quiz-result-box {
+            background: var(--bg-secondary);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--border-color);
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            animation: scaleIn 0.5s ease;
+        }
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .quiz-result-box .result-icon {
+            font-size: 4.5rem;
+            margin-bottom: 14px;
+        }
+        .quiz-result-box h2 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+        .quiz-result-box p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 18px;
+        }
+        .quiz-result-box .btn {
+            font-size: 1rem;
+            padding: 12px 34px;
+        }
+
+        /* ============================================ */
+        /* FOOTER */
+        /* ============================================ */
+        footer {
+            text-align: center;
+            padding: 24px 0 0;
+            border-top: 1px solid var(--border-color);
+            margin-top: 36px;
+        }
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .footer-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        .footer-status {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 8px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+        }
+
+        /* ============================================ */
+        /* RESPONSIVE */
+        /* ============================================ */
+        @media (max-width: 992px) {
+            .page-wrapper {
+                padding: 0 18px 30px;
+            }
+            .top-header {
+                padding: 16px 0 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .feature-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .cia-grid {
+                grid-template-columns: 1fr;
+            }
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            .labs-grid {
+                grid-template-columns: 1fr;
+            }
+            .attacks-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .header-right {
+                gap: 14px;
+            }
+            .header-status {
+                font-size: 0.75rem;
+            }
+            .header-time {
+                font-size: 0.8rem;
+            }
+            .page-header h1 {
+                font-size: 1.6rem;
+            }
+            .stat-number {
+                font-size: 1.6rem;
+            }
+            .nav-tabs {
+                padding: 6px 10px;
+                gap: 4px;
+            }
+            .nav-tab {
+                padding: 8px 14px;
+                font-size: 0.75rem;
+            }
+            .risk-container {
+                grid-template-columns: 1fr;
+            }
+            .network-container {
+                grid-template-columns: 1fr;
+            }
+            .quiz-full {
+                padding: 0 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            .stat-card {
+                padding: 14px 16px;
+            }
+            .stat-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+            .stat-number {
+                font-size: 1.4rem;
+            }
+            .attacks-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .attack-card {
+                padding: 12px;
+            }
+            .attack-icon {
+                font-size: 1.8rem;
+            }
+            .top-header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+            .header-right {
+                justify-content: space-between;
+            }
+            .nav-tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .nav-tab {
+                flex-shrink: 0;
+            }
+            .risk-result-panel {
+                padding: 20px;
+            }
+            .risk-number {
+                font-size: 2.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================ -->
+    <!-- LOADING SCREEN -->
+    <!-- ============================================ -->
+    <div id="loadingScreen">
+        <div class="loader-wrapper">
+            <div class="loader-ring"></div>
+            <div class="loader-content">
+                <h1>🔐</h1>
+                <h2>Cyber Security Lab</h2>
+                <p>Loading security modules...</p>
+                <div class="loader-bar">
+                    <div class="loader-progress" id="loadingProgress"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- QUIZ RESULT OVERLAY -->
+    <!-- ============================================ -->
+    <div class="quiz-result-overlay" id="quizResultOverlay">
+        <div class="quiz-result-box">
+            <div class="result-icon" id="resultIcon">🎉</div>
+            <h2 id="resultTitle">Congratulations!</h2>
+            <p id="resultMessage">You passed the test successfully</p>
+            <button class="btn primary" onclick="closeQuizResult()">OK</button>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- MAIN APP -->
+    <!-- ============================================ -->
+    <div id="mainApp" style="display:none;">
+
+        <div class="page-wrapper">
+
+            <!-- ============ TOP HEADER ============ -->
+            <header class="top-header">
+                <div class="header-left">
+                    <div class="logo-main">
+                        <i class="fas fa-shield-halved"></i>
+                        <span>Cyber<span>Lab</span></span>
+                    </div>
+                    <div class="breadcrumb">
+                        <i class="fas fa-chevron-right" style="font-size:0.6rem;color:var(--text-muted);"></i>
+                        <span id="breadcrumbText">Overview</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="header-status">
+                        <span class="status-dot online"></span>
+                        <span id="vpnStatus">VPN: Connected</span>
+                    </div>
+                    <div class="vpn-selector">
+                        <i class="fas fa-vpn"></i>
+                        <select id="vpnSelect" onchange="changeVPN()">
+                            <option value="Egypt">🇪🇬 Egypt</option>
+                            <option value="USA">🇺🇸 USA</option>
+                            <option value="UK">🇬🇧 UK</option>
+                            <option value="Germany">🇩🇪 Germany</option>
+                            <option value="UAE">🇦🇪 UAE</option>
+                            <option value="Turkey">🇹🇷 Turkey</option>
+                        </select>
+                    </div>
+                    <div class="header-time">
+                        <i class="far fa-clock"></i>
+                        <span id="currentTime">00:00:00</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ============ NAVIGATION TABS ============ -->
+            <nav class="nav-tabs" id="navTabs">
+                <button class="nav-tab active" data-page="overview" onclick="switchPage('overview')">
+                    <i class="fas fa-home"></i> Overview
+                </button>
+                <button class="nav-tab" data-page="ciatriad" onclick="switchPage('ciatriad')">
+                    <i class="fas fa-lock"></i> CIA Triad
+                </button>
+                <button class="nav-tab" data-page="risk" onclick="switchPage('risk')">
+                    <i class="fas fa-crosshairs"></i> Risk
+                </button>
+                <button class="nav-tab" data-page="network" onclick="switchPage('network')">
+                    <i class="fas fa-network-wired"></i> Network
+                </button>
+                <button class="nav-tab" data-page="tools" onclick="switchPage('tools')">
+                    <i class="fas fa-tools"></i> Tools
+                </button>
+                <button class="nav-tab" data-page="attacks" onclick="switchPage('attacks')">
+                    <i class="fas fa-biohazard"></i> Attacks
+                </button>
+                <button class="nav-tab" data-page="quiz" onclick="switchPage('quiz')">
+                    <i class="fas fa-question-circle"></i> Quiz
+                </button>
+                <button class="nav-tab" data-page="labs" onclick="switchPage('labs')">
+                    <i class="fas fa-flask"></i> Labs
+                </button>
+            </nav>
+
+            <!-- ========================================== -->
+            <!-- PAGE 1: OVERVIEW -->
+            <!-- ========================================== -->
+            <div id="page-overview" class="page-content active">
+                <div class="page-header">
+                    <h1>Welcome to the Cyber Security Lab</h1>
+                    <p>Interactive learning platform for cybersecurity concepts</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:#1a3a5a;color:#60a5fa;"><i class="fas fa-lock"></i></div>
+                        <div class="stat-info"><span class="stat-number">3</span><span class="stat-label">CIA Principles</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:#3a2a1a;color:#fbbf24;"><i class="fas fa-crosshairs"></i></div>
+                        <div class="stat-info"><span class="stat-number">4</span><span class="stat-label">Risk Factors</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:#1a3a2a;color:#34d399;"><i class="fas fa-shield"></i></div>
+                        <div class="stat-info"><span class="stat-number">8</span><span class="stat-label">Security Tools</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:#3a1a1a;color:#f87171;"><i class="fas fa-biohazard"></i></div>
+                        <div class="stat-info"><span class="stat-number">10</span><span class="stat-label">Attack Types</span></div>
+                    </div>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="feature-card" onclick="switchPage('ciatriad')">
+                        <div class="feature-icon" style="background:linear-gradient(135deg,#1a3a5a,#0a2a3a);"><i class="fas fa-lock"></i></div>
+                        <h3>CIA Triad</h3>
+                        <p>Confidentiality, Integrity, Availability</p>
+                        <span class="feature-tag">Interactive</span>
+                    </div>
+                    <div class="feature-card" onclick="switchPage('risk')">
+                        <div class="feature-icon" style="background:linear-gradient(135deg,#3a2a1a,#2a1a0a);"><i class="fas fa-crosshairs"></i></div>
+                        <h3>Risk Assessment</h3>
+                        <p>Calculate risk based on assets, threats, vulnerabilities</p>
+                        <span class="feature-tag">Calculator</span>
+                    </div>
+                    <div class="feature-card" onclick="switchPage('network')">
+                        <div class="feature-icon" style="background:linear-gradient(135deg,#1a3a2a,#0a2a1a);"><i class="fas fa-network-wired"></i></div>
+                        <h3>Network Security</h3>
+                        <p>Explore Internal, External, and DMZ architectures</p>
+                        <span class="feature-tag">Visual</span>
+                    </div>
+                    <div class="feature-card" onclick="switchPage('tools')">
+                        <div class="feature-icon" style="background:linear-gradient(135deg,#2a1a3a,#1a0a2a);"><i class="fas fa-tools"></i></div>
+                        <h3>Security Tools</h3>
+                        <p>Firewalls, IDS/IPS, Port Scanner, Sniffer demos</p>
+                        <span class="feature-tag">Simulation</span>
+                    </div>
+                    <div class="feature-card" onclick="switchPage('attacks')">
+                        <div class="feature-icon" style="background:linear-gradient(135deg,#3a1a1a,#2a0a0a);"><i class="fas fa-biohazard"></i></div>
+                        <h3>Attack Types</h3>
+                        <p>Learn about 10+ cyber attacks with prevention</p>
+                        <span class="feature-tag">Educational</span>
+                    </div>
+                    <div class="feature-card" onclick="switchPage('quiz')">
+                        <div class="feature-icon" style="background:linear-gradient(135deg,#2a2a1a,#1a1a0a);"><i class="fas fa-graduation-cap"></i></div>
+                        <h3>Quiz</h3>
+                        <p>Test your knowledge with 20 questions</p>
+                        <span class="feature-tag">Assessment</span>
+                    </div>
+                    <div class="feature-card" onclick="switchPage('labs')">
+                        <div class="feature-icon" style="background:linear-gradient(135deg,#1a2a3a,#0a1a2a);"><i class="fas fa-flask"></i></div>
+                        <h3>Labs</h3>
+                        <p>Encryption, WiFi security, security tips</p>
+                        <span class="feature-tag">Experiments</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- PAGE 2: CIA TRIAD -->
+            <!-- ========================================== -->
+            <div id="page-ciatriad" class="page-content">
+                <div class="page-header">
+                    <h1><i class="fas fa-lock" style="color:#60a5fa;"></i> CIA Triad</h1>
+                    <p>The three pillars of information security</p>
+                </div>
+
+                <div class="cia-grid">
+                    <div class="cia-card" onclick="toggleCIA('confidentiality')">
+                        <div class="cia-header">
+                            <div class="cia-icon"><i class="fas fa-user-secret"></i></div>
+                            <h3>Confidentiality</h3>
+                            <span class="cia-badge">Privacy</span>
+                        </div>
+                        <p>Information is protected from unauthorized access</p>
+                        <div class="cia-demo" id="confidentialityDemo">
+                            <div class="demo-row">
+                                <span class="demo-label">🔐 Password:</span>
+                                <span class="demo-value" id="passwordDisplay">••••••••</span>
+                                <button class="demo-btn" onclick="event.stopPropagation();togglePassword()"><i class="fas fa-eye"></i></button>
+                            </div>
+                            <div class="demo-status" id="confidentialityStatus"><span class="status-protected">🔒 Protected</span></div>
+                        </div>
+                    </div>
+
+                    <div class="cia-card" onclick="toggleCIA('integrity')">
+                        <div class="cia-header">
+                            <div class="cia-icon"><i class="fas fa-check-circle"></i></div>
+                            <h3>Integrity</h3>
+                            <span class="cia-badge">Trust</span>
+                        </div>
+                        <p>Data remains accurate and unmodified</p>
+                        <div class="cia-demo" id="integrityDemo">
+                            <div class="demo-row">
+                                <span class="demo-label">📄 Hash:</span>
+                                <span class="demo-value hash" id="fileHash">a1b2c3d4e5f6</span>
+                                <button class="demo-btn" onclick="event.stopPropagation();modifyFile()"><i class="fas fa-pen"></i></button>
+                            </div>
+                            <div class="demo-status" id="integrityStatus"><span class="status-verified">✅ Verified</span></div>
+                        </div>
+                    </div>
+
+                    <div class="cia-card" onclick="toggleCIA('availability')">
+                        <div class="cia-header">
+                            <div class="cia-icon"><i class="fas fa-clock"></i></div>
+                            <h3>Availability</h3>
+                            <span class="cia-badge">Reliability</span>
+                        </div>
+                        <p>Systems accessible when needed 24/7</p>
+                        <div class="cia-demo" id="availabilityDemo">
+                            <div class="demo-row">
+                                <span class="demo-label">🌐 Uptime:</span>
+                                <span class="demo-value" id="uptimeValue">99.99%</span>
+                                <button class="demo-btn" onclick="event.stopPropagation();simulateDowntime()"><i class="fas fa-bolt"></i></button>
+                            </div>
+                            <div class="demo-status" id="availabilityStatus"><span class="status-online">✅ Online</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cia-explanation" id="ciaExplanation">
+                    <div class="explanation-content">
+                        <i class="fas fa-info-circle" style="color:#00d4ff;font-size:1.5rem;"></i>
+                        <div>
+                            <h4>Learn about the CIA Triad</h4>
+                            <p>Click on any card above to learn more about each principle</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- PAGE 3: RISK -->
+            <!-- ========================================== -->
+            <div id="page-risk" class="page-content">
+                <div class="page-header">
+                    <h1><i class="fas fa-crosshairs" style="color:#fbbf24;"></i> Risk Assessment</h1>
+                    <p>Understand the relationship between Assets, Threats, and Vulnerabilities</p>
+                </div>
+
+                <div class="risk-container">
+                    <div class="risk-panel">
+                        <div class="risk-section">
+                            <div class="risk-section-header">
+                                <i class="fas fa-database" style="color:#34d399;"></i>
+                                <h3>Assets</h3>
+                                <span class="risk-hint">What to protect</span>
+                            </div>
+                            <div class="risk-buttons">
+                                <button class="risk-btn asset-btn" onclick="selectAsset('customer-data')"><i class="fas fa-users"></i> Customer Data</button>
+                                <button class="risk-btn asset-btn" onclick="selectAsset('server')"><i class="fas fa-server"></i> Server</button>
+                                <button class="risk-btn asset-btn" onclick="selectAsset('website')"><i class="fas fa-globe"></i> Website</button>
+                                <button class="risk-btn asset-btn" onclick="selectAsset('accounts')"><i class="fas fa-user"></i> Accounts</button>
+                            </div>
+                            <div class="risk-display" id="selectedAssetDisplay"><span class="placeholder">No asset selected</span></div>
+                        </div>
+
+                        <div class="risk-section">
+                            <div class="risk-section-header">
+                                <i class="fas fa-skull" style="color:#f87171;"></i>
+                                <h3>Threats</h3>
+                                <span class="risk-hint">What can harm</span>
+                            </div>
+                            <div class="risk-buttons">
+                                <button class="risk-btn threat-btn" onclick="toggleThreat('hacker')"><i class="fas fa-user-secret"></i> Hacker</button>
+                                <button class="risk-btn threat-btn" onclick="toggleThreat('virus')"><i class="fas fa-virus"></i> Virus</button>
+                                <button class="risk-btn threat-btn" onclick="toggleThreat('malware')"><i class="fas fa-bug"></i> Malware</button>
+                                <button class="risk-btn threat-btn" onclick="toggleThreat('ddos')"><i class="fas fa-network-wired"></i> DDoS</button>
+                                <button class="risk-btn threat-btn" onclick="toggleThreat('phishing')"><i class="fas fa-envelope"></i> Phishing</button>
+                            </div>
+                            <div class="risk-display" id="selectedThreatsDisplay"><span class="placeholder">No threats selected</span></div>
+                        </div>
+
+                        <div class="risk-section">
+                            <div class="risk-section-header">
+                                <i class="fas fa-door-open" style="color:#fbbf24;"></i>
+                                <h3>Vulnerabilities</h3>
+                                <span class="risk-hint">Weaknesses</span>
+                            </div>
+                            <div class="risk-buttons">
+                                <button class="risk-btn vuln-btn" onclick="toggleVuln('weak-pass')"><i class="fas fa-key"></i> Weak Password</button>
+                                <button class="risk-btn vuln-btn" onclick="toggleVuln('old-software')"><i class="fas fa-upload"></i> Old Software</button>
+                                <button class="risk-btn vuln-btn" onclick="toggleVuln('no-firewall')"><i class="fas fa-fire"></i> No Firewall</button>
+                                <button class="risk-btn vuln-btn" onclick="toggleVuln('open-ports')"><i class="fas fa-plug"></i> Open Ports</button>
+                                <button class="risk-btn vuln-btn" onclick="toggleVuln('no-encryption')"><i class="fas fa-unlock"></i> No Encryption</button>
+                            </div>
+                            <div class="risk-display" id="selectedVulnsDisplay"><span class="placeholder">No vulnerabilities selected</span></div>
+                        </div>
+                    </div>
+
+                    <div class="risk-result-panel">
+                        <div class="risk-result-header">
+                            <h3>Risk Score</h3>
+                            <span class="risk-formula">Risk = Threat × Vulnerability × Asset</span>
+                        </div>
+                        <div class="risk-meter"><div class="risk-fill" id="riskMeterFill" style="width:0%;"></div></div>
+                        <div class="risk-score-display">
+                            <span class="risk-number" id="riskScoreDisplay">0</span>
+                            <span class="risk-total">/ 100</span>
+                        </div>
+                        <p class="risk-message" id="riskMessage">Select an asset, threats, and vulnerabilities to calculate risk</p>
+                        <div class="risk-level-indicator" id="riskIndicator"><span class="level-text">No Data</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- PAGE 4: NETWORK -->
+            <!-- ========================================== -->
+            <div id="page-network" class="page-content">
+                <div class="page-header">
+                    <h1><i class="fas fa-network-wired" style="color:#34d399;"></i> Network Architecture</h1>
+                    <p>Learn about Internal, External, and DMZ networks</p>
+                </div>
+
+                <div class="network-container">
+                    <div class="network-visual">
+                        <div class="net-node external" onclick="explainNetwork('external')">
+                            <i class="fas fa-globe"></i>
+                            <span class="net-label">Internet</span>
+                            <span class="net-badge danger">Untrusted</span>
+                        </div>
+                        <div class="net-arrow">↓</div>
+                        <div class="net-node firewall" onclick="explainNetwork('firewall1')">
+                            <i class="fas fa-firewall"></i>
+                            <span class="net-label">Edge Firewall</span>
+                            <span class="net-badge info">ACL</span>
+                        </div>
+                        <div class="net-arrow">↓</div>
+                        <div class="net-node dmz" onclick="explainNetwork('dmz')">
+                            <i class="fas fa-server"></i>
+                            <span class="net-label">DMZ</span>
+                            <span class="net-badge warning">Medium</span>
+                            <div class="net-services"><span>🌐 Web</span><span>📧 Mail</span><span>🔍 DNS</span></div>
+                        </div>
+                        <div class="net-arrow">↓</div>
+                        <div class="net-node firewall" onclick="explainNetwork('firewall2')">
+                            <i class="fas fa-firewall"></i>
+                            <span class="net-label">Internal Firewall</span>
+                            <span class="net-badge info">Stateful</span>
+                        </div>
+                        <div class="net-arrow">↓</div>
+                        <div class="net-node internal" onclick="explainNetwork('internal')">
+                            <i class="fas fa-building"></i>
+                            <span class="net-label">Internal Network</span>
+                            <span class="net-badge success">Secure</span>
+                            <div class="net-services"><span>👥 Employees</span><span>📊 Data</span></div>
+                        </div>
+                    </div>
+                    <div class="network-explanation" id="networkExplanation">
+                        <div class="explanation-content">
+                            <i class="fas fa-info-circle" style="color:#00d4ff;font-size:1.5rem;"></i>
+                            <div>
+                                <h4>Network Security Explained</h4>
+                                <p>Click on any component above to learn about it</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- PAGE 5: TOOLS -->
+            <!-- ========================================== -->
+            <div id="page-tools" class="page-content">
+                <div class="page-header">
+                    <h1><i class="fas fa-tools" style="color:#a78bfa;"></i> Security Tools</h1>
+                    <p>Interactive demonstrations of essential security tools</p>
+                </div>
+
+                <div class="tools-grid">
+                    <!-- Port Scanner -->
+                    <div class="tool-card">
+                        <div class="tool-header"><i class="fas fa-search"></i><h3>Port Scanner</h3><span class="tool-badge">Nmap</span></div>
+                        <p class="tool-desc">Scan for open ports and services</p>
+                        <div class="tool-controls">
+                            <input type="text" id="scanTarget" value="10.0.1.5" class="tool-input">
+                            <button class="btn primary" onclick="runPortScan()"><i class="fas fa-play"></i> Scan</button>
+                        </div>
+                        <div class="port-results" id="portResults"><div class="port-item"><span class="placeholder-text">🔍 Ready to scan</span></div></div>
+                        <div class="tool-info"><span class="info-tag">⚡ Dangerous: 0-1024</span><span class="info-tag">📡 65,535 ports</span></div>
+                    </div>
+
+                    <!-- Packet Sniffer -->
+                    <div class="tool-card">
+                        <div class="tool-header"><i class="fas fa-eye"></i><h3>Packet Sniffer</h3><span class="tool-badge">tcpdump</span></div>
+                        <p class="tool-desc">Capture and analyze network packets</p>
+                        <div class="tool-controls">
+                            <button class="btn primary" onclick="toggleSniffer()"><i class="fas fa-play"></i> <span id="snifferBtnText">Start</span></button>
+                            <button class="btn secondary" onclick="clearPackets()"><i class="fas fa-trash"></i> Clear</button>
+                        </div>
+                        <div class="packet-log" id="packetLog"><div class="packet-entry"><span class="time">[--:--:--]</span> Ready to capture</div></div>
+                        <div class="tool-info"><span class="info-tag">📦 Passive Attack</span><span class="info-tag">🔍 Wireshark compatible</span></div>
+                    </div>
+
+                    <!-- Firewall -->
+                    <div class="tool-card">
+                        <div class="tool-header"><i class="fas fa-firewall"></i><h3>Firewall</h3><span class="tool-badge">ACL</span></div>
+                        <p class="tool-desc">Manage firewall rules and filtering</p>
+                        <div class="firewall-rules" id="firewallRules">
+                            <span class="rule-tag allow"><i class="fas fa-check"></i> Allow 80,443 <span class="close" onclick="removeRule(this)">×</span></span>
+                            <span class="rule-tag allow"><i class="fas fa-check"></i> Allow 22 <span class="close" onclick="removeRule(this)">×</span></span>
+                            <span class="rule-tag deny"><i class="fas fa-times"></i> Block 23 <span class="close" onclick="removeRule(this)">×</span></span>
+                        </div>
+                        <div class="tool-controls">
+                            <button class="btn primary" onclick="addFirewallRule()"><i class="fas fa-plus"></i> Add Rule</button>
+                            <button class="btn secondary" onclick="toggleProxy()"><i class="fas fa-exchange-alt"></i> Proxy</button>
+                        </div>
+                        <div class="state-table" id="stateTable">📋 State Table: 5 active connections</div>
+                    </div>
+
+                    <!-- IDS/IPS -->
+                    <div class="tool-card">
+                        <div class="tool-header"><i class="fas fa-bell"></i><h3>IDS / IPS</h3><span class="tool-badge">Detection</span></div>
+                        <p class="tool-desc">Intrusion Detection & Prevention System</p>
+                        <div class="ids-alerts" id="idsAlerts">
+                            <div class="ids-alert critical"><i class="alert-icon fas fa-exclamation-triangle"></i><span>SQL Injection Detected</span><span class="badge critical">Critical</span></div>
+                            <div class="ids-alert high"><i class="alert-icon fas fa-skull"></i><span>Brute Force Blocked</span><span class="badge high">Blocked</span></div>
+                        </div>
+                        <div class="tool-controls">
+                            <button class="btn primary" onclick="simulateIDSAlert()"><i class="fas fa-bolt"></i> Simulate Attack</button>
+                            <button class="btn secondary" onclick="clearAlerts()"><i class="fas fa-check-double"></i> Clear</button>
+                        </div>
+                        <div class="detection-types"><span class="detection-type active">📚 Signature-Based</span><span class="detection-type">🧠 Anomaly-Based</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- PAGE 6: ATTACKS -->
+            <!-- ========================================== -->
+            <div id="page-attacks" class="page-content">
+                <div class="page-header">
+                    <h1><i class="fas fa-biohazard" style="color:#f87171;"></i> Attack Types</h1>
+                    <p>Learn about different cyber attacks and how to prevent them</p>
+                </div>
+
+                <div class="attacks-grid">
+                    <div class="attack-card" onclick="showAttack('social')"><div class="attack-icon"><i class="fas fa-user-secret"></i></div><h4>Social Engineering</h4><span class="attack-severity critical">Critical</span></div>
+                    <div class="attack-card" onclick="showAttack('spoofing')"><div class="attack-icon"><i class="fas fa-fingerprint"></i></div><h4>Spoofing</h4><span class="attack-severity high">High</span></div>
+                    <div class="attack-card" onclick="showAttack('rogue')"><div class="attack-icon"><i class="fas fa-wifi"></i></div><h4>Rogue AP</h4><span class="attack-severity high">High</span></div>
+                    <div class="attack-card" onclick="showAttack('bruteforce')"><div class="attack-icon"><i class="fas fa-key"></i></div><h4>Brute Force</h4><span class="attack-severity critical">Critical</span></div>
+                    <div class="attack-card" onclick="showAttack('virus')"><div class="attack-icon"><i class="fas fa-virus"></i></div><h4>Virus</h4><span class="attack-severity medium">Medium</span></div>
+                    <div class="attack-card" onclick="showAttack('worm')"><div class="attack-icon"><i class="fas fa-worm"></i></div><h4>Worm</h4><span class="attack-severity high">High</span></div>
+                    <div class="attack-card" onclick="showAttack('trojan')"><div class="attack-icon"><i class="fas fa-trojan"></i></div><h4>Trojan Horse</h4><span class="attack-severity high">High</span></div>
+                    <div class="attack-card" onclick="showAttack('ransomware')"><div class="attack-icon"><i class="fas fa-lock"></i></div><h4>Ransomware</h4><span class="attack-severity critical">Critical</span></div>
+                    <div class="attack-card" onclick="showAttack('ddos')"><div class="attack-icon"><i class="fas fa-network-wired"></i></div><h4>DDoS Attack</h4><span class="attack-severity critical">Critical</span></div>
+                    <div class="attack-card" onclick="showAttack('phishing')"><div class="attack-icon"><i class="fas fa-envelope"></i></div><h4>Phishing</h4><span class="attack-severity high">High</span></div>
+                </div>
+
+                <div class="attack-detail" id="attackDetail">
+                    <div class="attack-detail-placeholder">
+                        <i class="fas fa-info-circle"></i>
+                        <div><h4>Click any attack to learn more</h4><p>Select an attack card above to see detailed information</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- PAGE 7: QUIZ (only quiz) -->
+            <!-- ========================================== -->
+            <div id="page-quiz" class="page-content">
+                <div class="page-header">
+                    <h1><i class="fas fa-question-circle" style="color:#fbbf24;"></i> Cybersecurity Quiz</h1>
+                    <p>Test your knowledge in cybersecurity</p>
+                </div>
+
+                <div class="quiz-full">
+                    <div class="quiz-card">
+                        <div id="quizContainer">
+                            <p class="quiz-question" id="quizQuestion">What does CIA stand for in cybersecurity?</p>
+                            <div class="quiz-options" id="quizOptions">
+                                <button class="quiz-btn" onclick="answerQuiz(0)">Confidentiality, Integrity, Availability</button>
+                                <button class="quiz-btn" onclick="answerQuiz(1)">Central Intelligence Agency</button>
+                                <button class="quiz-btn" onclick="answerQuiz(2)">Computer Internet Access</button>
+                            </div>
+                            <div id="quizResult" class="quiz-result"></div>
+                        </div>
+                        <div class="quiz-controls">
+                            <button class="btn primary" onclick="nextQuizQuestion()">Next Question →</button>
+                            <div class="quiz-score">Score: <span id="quizScore">0</span>/<span id="quizTotal">20</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- PAGE 8: LABS (Encryption, WiFi, Tips) -->
+            <!-- ========================================== -->
+            <div id="page-labs" class="page-content">
+                <div class="page-header">
+                    <h1><i class="fas fa-flask" style="color:#a78bfa;"></i> Labs</h1>
+                    <p>Hands-on experiments in encryption, WiFi security, and security tips</p>
+                </div>
+
+                <div class="labs-grid">
+                    <!-- Encryption -->
+                    <div class="lab-card">
+                        <div class="lab-card-header"><i class="fas fa-key"></i><h3>Data Encryption</h3></div>
+                        <p class="tool-desc">See how encryption transforms text</p>
+                        <div class="encryption-demo">
+                            <div class="encryption-input">
+                                <input type="text" id="plainText" value="Hello World" class="tool-input">
+                                <button class="btn primary" onclick="runEncryption()"><i class="fas fa-lock"></i> Encrypt</button>
+                            </div>
+                            <div class="encryption-result">
+                                <div class="result-row"><span class="result-label">Plain Text:</span><span class="result-value" id="plainDisplay">Hello World</span></div>
+                                <div class="result-row"><span class="result-label">Cipher Text:</span><span class="result-value cipher" id="cipherDisplay">...</span></div>
+                                <div class="result-row"><span class="result-label">Method:</span><span class="result-value" id="encryptionType">Caesar Cipher (Shift 3)</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WiFi -->
+                    <div class="lab-card">
+                        <div class="lab-card-header"><i class="fas fa-wifi"></i><h3>WiFi Security</h3></div>
+                        <p class="tool-desc">Compare different WiFi encryption methods</p>
+                        <div class="wifi-methods">
+                            <div class="wifi-item" onclick="testWifi('WEP')"><span class="wifi-name">WEP</span><span class="wifi-status insecure">INSECURE</span><span class="wifi-detail">RC4 • 104-bit</span></div>
+                            <div class="wifi-item" onclick="testWifi('WPA1')"><span class="wifi-name">WPA1</span><span class="wifi-status weak">WEAK</span><span class="wifi-detail">RC4 + TKIP</span></div>
+                            <div class="wifi-item" onclick="testWifi('WPA2')"><span class="wifi-name">WPA2</span><span class="wifi-status secure">SECURE</span><span class="wifi-detail">AES + CCMP</span></div>
+                            <div class="wifi-item" onclick="testWifi('WPA3')"><span class="wifi-name">WPA3</span><span class="wifi-status secure">SECURE</span><span class="wifi-detail">AES-GCM + SAE</span></div>
+                        </div>
+                        <div id="wifiResult" class="wifi-result">Click a WiFi method to test it</div>
+                    </div>
+
+                    <!-- Tips -->
+                    <div class="lab-card">
+                        <div class="lab-card-header"><i class="fas fa-lightbulb"></i><h3>Security Tips</h3></div>
+                        <div class="tip-list">
+                            <div class="tip">🔑 Use strong passwords (12+ chars)</div>
+                            <div class="tip">🔄 Enable 2FA everywhere</div>
+                            <div class="tip">📦 Keep software updated</div>
+                            <div class="tip">🔥 Always use a firewall</div>
+                            <div class="tip">📧 Don't click suspicious links</div>
+                            <div class="tip">🔒 Use VPN on public Wi-Fi</div>
+                            <div class="tip">📱 Be careful on social media</div>
+                            <div class="tip">💾 Regular backups</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- FOOTER -->
+            <!-- ========================================== -->
+            <footer>
+                <div class="footer-content">
+                    <p>🔐 Cyber Security Virtual Lab - Complete Security Education Platform</p>
+                    <div class="footer-status">
+                        <span><i class="fas fa-circle" style="color:#4ade80;"></i> System Online</span>
+                        <span><i class="fas fa-shield"></i> 24/7 Protection</span>
+                        <span><i class="fas fa-users"></i> Learn & Experiment</span>
+                    </div>
+                </div>
+            </footer>
+
+        </div><!-- /page-wrapper -->
+    </div><!-- /mainApp -->
+
+    <!-- ============================================ -->
+    <!-- SCRIPTS -->
+    <!-- ============================================ -->
+    <script>
+        // ============================================
+        // AUDIO SYSTEM
+        // ============================================
+        const AudioSystem = {
+            clickSound: null,
+            successSound: null,
+            failSound: null,
+            initialized: false,
+
+            init() {
+                if (this.initialized) return;
+                try {
+                    this.clickSound = this.createBeep(0.05, 1200, 0.15);
+                    this.successSound = this.createSuccessSound();
+                    this.failSound = this.createFailSound();
+                    this.initialized = true;
+                } catch (e) { console.log('Audio not available'); }
+            },
+
+            createBeep(duration, frequency, volume) {
+                try {
+                    const audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioCtx.createOscillator();
+                    const gainNode = audioCtx.createGain();
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioCtx.destination);
+                    oscillator.frequency.value = frequency;
+                    oscillator.type = 'sine';
+                    gainNode.gain.value = volume || 0.3;
+                    return { oscillator, gainNode, audioCtx, duration };
+                } catch (e) { return null; }
+            },
+
+            createSuccessSound() {
+                try {
+                    const audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+                    const notes = [523, 659, 784];
+                    const oscillators = [];
+                    notes.forEach((freq, i) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.frequency.value = freq;
+                        osc.type = 'sine';
+                        gain.gain.value = 0.2;
+                        osc.start(audioCtx.currentTime + i * 0.15);
+                        osc.stop(audioCtx.currentTime + i * 0.15 + 0.3);
+                        oscillators.push(osc);
+                    });
+                    return { audioCtx, oscillators };
+                } catch (e) { return null; }
+            },
+
+            createFailSound() {
+                try {
+                    const audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.frequency.value = 300;
+                    osc.type = 'sawtooth';
+                    gain.gain.value = 0.2;
+                    osc.start(audioCtx.currentTime);
+                    osc.stop(audioCtx.currentTime + 0.5);
+                    return { audioCtx, osc };
+                } catch (e) { return null; }
+            },
+
+            playClick() { try { if (!this.initialized) this.init(); const beep = this.createBeep(0.05, 1200, 0.15); if (beep) { beep
+                        .oscillator.start(beep.audioCtx.currentTime);
+                    beep.oscillator.stop(beep.audioCtx.currentTime + beep.duration); } } catch (e) {} },
+
+            playSuccess() { try { if (!this.initialized) this.init(); const sound = this.createSuccessSound(); if (sound) { sound
+                        .oscillators.forEach((osc, i) => { osc.start(sound.audioCtx.currentTime + i * 0.15);
+                        osc.stop(sound.audioCtx.currentTime + i * 0.15 + 0.3); }); } } catch (e) {} },
+
+            playFail() { try { if (!this.initialized) this.init(); const sound = this.createFailSound(); if (sound) { sound
+                        .osc.start(sound.audioCtx.currentTime);
+                    sound.osc.stop(sound.audioCtx.currentTime + 0.5); } } catch (e) {} }
+        };
+
+        document.addEventListener('click', () => { AudioSystem.init(); }, { once: true });
+
+        // ============================================
+        // LOADING SCREEN
+        // ============================================
+        let loadProgress = 0;
+        const loadingInterval = setInterval(() => {
+            loadProgress += Math.random() * 12 + 3;
+            if (loadProgress >= 100) {
+                loadProgress = 100;
+                clearInterval(loadingInterval);
+                document.getElementById('loadingProgress').style.width = '100%';
+                setTimeout(() => {
+                    document.getElementById('loadingScreen').style.display = 'none';
+                    document.getElementById('mainApp').style.display = 'block';
+                    AudioSystem.init();
+                }, 400);
+            }
+            document.getElementById('loadingProgress').style.width = loadProgress + '%';
+        }, 180);
+
+        // ============================================
+        // STATE
+        // ============================================
+        const state = {
+            vpn: 'Egypt',
+            selectedAsset: null,
+            selectedThreats: [],
+            selectedVulns: [],
+            riskScore: 0,
+            isSniffing: false,
+            sniffInterval: null,
+            quizIndex: 0,
+            quizScore: 0,
+            quizTotal: 20,
+            quizQuestions: [],
+            passwordVisible: false,
+            fileModified: false,
+        };
+
+        // ============================================
+        // 100 QUIZ QUESTIONS (English)
+        // ============================================
+        const allQuestions = [
+            { question: 'What does Confidentiality mean in information security?', options: ['Protecting information from unauthorized access',
+                    'Ensuring data accuracy', 'Making systems available 24/7'
+                ], correct: 0 },
+            { question: 'Which of the following is an example of a Confidentiality breach?', options: ['Reading someone else\'s message',
+                    'Modifying a file without permission', 'Server going down'
+                ], correct: 0 },
+            { question: 'What is the best way to protect Confidentiality?', options: ['Encryption', 'Backups', 'Firewall'],
+                correct: 0 },
+            { question: 'Confidentiality ensures that information is...', options: ['Only seen by authorized people',
+                    'Accurate and complete', 'Always available'
+                ], correct: 0 },
+            { question: 'Which of the following threatens Confidentiality?', options: ['Eavesdropping',
+                    'Virus that deletes files', 'Power outage'
+                ], correct: 0 },
+            { question: 'What does Integrity mean in information security?', options: ['Data is accurate and unmodified',
+                    'Data is hidden', 'Data is available'
+                ], correct: 0 },
+            { question: 'Which of the following threatens Integrity?', options: ['Unauthorized modification',
+                    'Password theft', 'Server crash'
+                ], correct: 0 },
+            { question: 'What tool is used to verify Integrity?', options: ['Hashing', 'Encryption', 'Firewall'],
+                correct: 0 },
+            { question: 'If a file is changed without permission, what is violated?', options: ['Integrity',
+                    'Confidentiality', 'Availability'
+                ], correct: 0 },
+            { question: 'Integrity ensures that data is...', options: ['Accurate and complete', 'Hidden', 'Available'],
+                correct: 0 },
+            { question: 'What does Availability mean in information security?', options: ['Systems are accessible when needed',
+                    'Data is hidden', 'Data is accurate'
+                ], correct: 0 },
+            { question: 'Which of the following threatens Availability?', options: ['DDoS Attack', 'Data theft',
+                    'File modification'
+                ], correct: 0 },
+            { question: 'What is a way to improve Availability?', options: ['Redundancy', 'Encryption', 'Strong passwords'],
+                correct: 0 },
+            { question: 'Server downtime means that...', options: ['Availability is violated',
+                    'Confidentiality is violated', 'Integrity is violated'
+                ], correct: 0 },
+            { question: 'Availability means the system...', options: ['Works 24/7', 'Is secure', 'Is fast'], correct: 0 },
+            { question: 'What is an Asset in information security?', options: ['Anything important that needs protection',
+                    'A cyber attack', 'A security vulnerability'
+                ], correct: 0 },
+            { question: 'Which of the following is an Asset?', options: ['Customer data', 'Virus', 'Hacker'],
+                correct: 0 },
+            { question: 'Assets are...', options: ['Things that have value', 'Threats', 'Vulnerabilities'],
+            correct: 0 },
+            { question: 'A server is considered...', options: ['An Asset', 'A Threat', 'A Vulnerability'], correct: 0 },
+            { question: 'Protecting assets is the main goal of...', options: ['Information Security', 'Hackers',
+                    'Viruses'
+                ], correct: 0 },
+            { question: 'What is a Threat in information security?', options: ['Anything that can cause harm',
+                    'A system weakness', 'Something valuable'
+                ], correct: 0 },
+            { question: 'Which of the following is a Threat?', options: ['Hacker', 'Weak password', 'Customer data'],
+                correct: 0 },
+            { question: 'A Threat is...', options: ['The danger that attacks the system',
+                    'The vulnerability in the system', 'The important asset'
+                ], correct: 0 },
+            { question: 'A computer virus is considered...', options: ['A Threat', 'An Asset', 'A Vulnerability'],
+                correct: 0 },
+            { question: 'A DDoS attack is considered...', options: ['A Threat', 'An Asset', 'A Vulnerability'],
+                correct: 0 },
+            { question: 'What is a Vulnerability in information security?', options: ['A weakness in the system',
+                    'A cyber attack', 'Something valuable'
+                ], correct: 0 },
+            { question: 'Which of the following is a Vulnerability?', options: ['Weak password', 'Hacker', 'Virus'],
+                correct: 0 },
+            { question: 'A Vulnerability is...', options: ['The open door for hackers', 'The danger that attacks',
+                    'The important asset'
+                ], correct: 0 },
+            { question: 'Outdated software is considered...', options: ['A Vulnerability', 'A Threat', 'An Asset'],
+                correct: 0 },
+            { question: 'No firewall is considered...', options: ['A Vulnerability', 'A Threat', 'An Asset'],
+                correct: 0 },
+            { question: 'What is the risk formula?', options: ['Threat × Vulnerability × Asset', 'Asset + Threat',
+                    'Vulnerability - Threat'
+                ], correct: 0 },
+            { question: 'Risk is...', options: ['The probability of danger × system weakness × asset value',
+                    'The attack on the system', 'Protecting the system'
+                ], correct: 0 },
+            { question: 'The higher the asset value...', options: ['The higher the risk', 'The lower the risk',
+                    'No effect'
+                ], correct: 0 },
+            { question: 'The more vulnerabilities...', options: ['The higher the risk', 'The lower the risk',
+                    'No effect'
+                ], correct: 0 },
+            { question: 'Risk assessment helps...', options: ['Prioritize protection efforts', 'Increase attacks',
+                    'Reduce assets'
+                ], correct: 0 },
+            { question: 'Internal Network is...', options: ['The secure network inside the company', 'The Internet',
+                    'A middle zone'
+                ], correct: 0 },
+            { question: 'External Network is...', options: ['The Internet', 'Employee network', 'DMZ'], correct: 0 },
+            { question: 'DMZ stands for...', options: ['Demilitarized Zone', 'Internal Network', 'External Network'],
+                correct: 0 },
+            { question: 'Which is placed in DMZ?', options: ['Web Server', 'Employee data', 'Secret databases'],
+                correct: 0 },
+            { question: 'The goal of DMZ is...', options: ['Protect the internal network', 'Increase speed',
+                    'Reduce cost'
+                ], correct: 0 },
+            { question: 'What is a Firewall?', options: ['A system that controls network traffic',
+                    'An encryption program', 'An intrusion detection system'
+                ], correct: 0 },
+            { question: 'ACL stands for...', options: ['Access Control List', 'Control Protocol', 'Encryption System'],
+                correct: 0 },
+            { question: 'Stateful Inspection tracks...', options: ['Connection states', 'Passwords', 'Files'],
+                correct: 0 },
+            { question: 'A Firewall can be...', options: ['Software or hardware', 'A virus', 'A hacker'], correct: 0 },
+            { question: 'A Proxy hides...', options: ['Internal IP address', 'Passwords', 'Files'], correct: 0 },
+            { question: 'IDS stands for...', options: ['Intrusion Detection System', 'Network Detection System',
+                    'Internal Detection System'
+                ], correct: 0 },
+            { question: 'IPS stands for...', options: ['Intrusion Prevention System', 'Network Prevention System',
+                    'Internal Prevention System'
+                ], correct: 0 },
+            { question: 'The difference between IDS and IPS is...', options: ['IDS detects, IPS blocks',
+                    'IPS is cheaper', 'No difference'
+                ], correct: 0 },
+            { question: 'False Positive means...', options: ['Alert with no attack', 'Real attack detected',
+                    'No alert with attack'
+                ], correct: 0 },
+            { question: 'Signature-Based Detection uses...', options: ['A database of known threats',
+                    'Machine learning', 'User behavior'
+                ], correct: 0 },
+            { question: 'Social Engineering is...', options: ['Manipulating people to reveal information',
+                    'A technical attack', 'A virus'
+                ], correct: 0 },
+            { question: 'Spoofing is...', options: ['Faking identity (MAC/IP address)', 'A type of virus',
+                    'A firewall rule'
+                ], correct: 0 },
+            { question: 'Rogue Access Point is...', options: ['An unauthorized Wi-Fi AP', 'A type of firewall',
+                    'A security tool'
+                ], correct: 0 },
+            { question: 'Brute Force Attack...', options: ['Tries all password combinations',
+                    'Uses phishing emails', 'Is a DDoS attack'
+                ], correct: 0 },
+            { question: 'A Virus infects...', options: ['A single device', 'Many devices', 'Only servers'],
+            correct: 0 },
+            { question: 'A Worm spreads...', options: ['Across networks', 'Only on one device',
+                    'Through emails only'
+                ], correct: 0 },
+            { question: 'Trojan Horse is...', options: ['Malware disguised as legitimate software',
+                    'A type of firewall', 'An encryption method'
+                ], correct: 0 },
+            { question: 'Ransomware...', options: ['Encrypts files and demands payment', 'Steals passwords',
+                    'Deletes files'
+                ], correct: 0 },
+            { question: 'DDoS Attack...', options: ['Overwhelms servers with traffic', 'Steals data',
+                    'Modifies files'
+                ], correct: 0 },
+            { question: 'Phishing is...', options: ['Fake emails to steal credentials', 'A type of virus',
+                    'A firewall rule'
+                ], correct: 0 },
+            { question: 'WEP stands for...', options: ['Wired Equivalent Privacy', 'WiFi Encryption Protocol',
+                    'Wireless Protection'
+                ], correct: 0 },
+            { question: 'WPA1 uses...', options: ['RC4 + TKIP', 'AES', 'No encryption'], correct: 0 },
+            { question: 'WPA2 uses...', options: ['AES Encryption', 'RC4 Encryption', 'No Encryption'],
+            correct: 0 },
+            { question: 'WPA3 improves security by...', options: ['Using SAE (Simultaneous Authentication of Equals)',
+                    'Using WEP', 'No encryption'
+                ], correct: 0 },
+            { question: 'Eavesdropping is...', options: ['Passive listening to communications', 'Active attack',
+                    'A firewall rule'
+                ], correct: 0 },
+            { question: 'The most secure WiFi encryption is...', options: ['WPA3', 'WEP', 'WPA1'], correct: 0 },
+            { question: 'What is a Man-in-the-Middle attack?', options: [
+                    'Intercepting communications between two parties', 'A type of virus', 'A firewall rule'
+                ], correct: 0 },
+            { question: 'What does VPN stand for?', options: ['Virtual Private Network', 'Very Private Network',
+                    'Virtual Public Network'
+                ], correct: 0 },
+            { question: 'What is the purpose of encryption?', options: ['To protect data confidentiality',
+                    'To delete files', 'To slow down systems'
+                ], correct: 0 },
+            { question: 'What is a digital signature used for?', options: ['To verify authenticity and integrity',
+                    'To encrypt data', 'To hide data'
+                ], correct: 0 },
+            { question: 'What is a security policy?', options: ['A set of rules for protecting information',
+                    'A type of malware', 'A firewall rule'
+                ], correct: 0 },
+            { question: 'What is multi-factor authentication?', options: [
+                    'Using multiple methods to verify identity', 'Using one password', 'No authentication'
+                ], correct: 0 },
+            { question: 'What is a zero-day vulnerability?', options: ['A vulnerability unknown to the vendor',
+                    'A patched vulnerability', 'A type of firewall'
+                ], correct: 0 },
+            { question: 'What is social media safety?', options: ['Being careful about what you share online',
+                    'No safety measures', 'Only using Facebook'
+                ], correct: 0 },
+            { question: 'What is a security audit?', options: ['A systematic evaluation of security',
+                    'A type of attack', 'A firewall rule'
+                ], correct: 0 },
+            { question: 'What is the principle of least privilege?', options: ['Users get minimum access needed',
+                    'Users get full access', 'No access'
+                ], correct: 0 },
+            { question: 'What is a security awareness program?', options: ['Training users about security',
+                    'A type of malware', 'A firewall'
+                ], correct: 0 },
+            { question: 'What is data classification?', options: ['Categorizing data by sensitivity', 'Deleting data',
+                    'Encrypting data'
+                ], correct: 0 },
+            { question: 'What is a security breach?', options: ['When security is compromised', 'A security tool',
+                    'A firewall rule'
+                ], correct: 0 },
+            { question: 'What is the best defense against social engineering?', options: ['User awareness training',
+                    'Firewalls', 'Antivirus'
+                ], correct: 0 },
+            { question: 'What is blockchain used for?', options: ['Secure distributed ledger', 'Password storage',
+                    'Email encryption'
+                ], correct: 0 },
+            { question: 'What is quantum computing threat to security?', options: ['Can break current encryption',
+                    'Improves security', 'No threat'
+                ], correct: 0 },
+            { question: 'What is GDPR?', options: ['Data protection regulation in EU', 'A type of virus',
+                    'A firewall'
+                ], correct: 0 },
+            { question: 'What is cloud security?', options: ['Protecting data in the cloud', 'Physical security',
+                    'Network security'
+                ], correct: 0 },
+            { question: 'What is IoT security?', options: ['Securing Internet of Things devices', 'Securing phones',
+                    'Securing computers'
+                ], correct: 0 },
+            { question: 'What is endpoint security?', options: ['Securing devices like laptops and phones',
+                    'Securing servers', 'Securing networks'
+                ], correct: 0 },
+            { question: 'What is email security?', options: ['Protecting email from threats', 'Email marketing',
+                    'Email design'
+                ], correct: 0 },
+            { question: 'What is web security?', options: ['Protecting websites from attacks', 'Web design',
+                    'Web development'
+                ], correct: 0 },
+            { question: 'What is mobile security?', options: ['Protecting mobile devices', 'Mobile app development',
+                    'Mobile marketing'
+                ], correct: 0 },
+            { question: 'What is the first step in incident response?', options: ['Detection and analysis',
+                    'Containment', 'Recovery'
+                ], correct: 0 },
+            { question: 'How often should you change your password?', options: ['Regularly (every 3-6 months)',
+                    'Never', 'Once a year'
+                ], correct: 0 },
+            { question: 'What should you do with suspicious emails?', options: ['Don\'t click links and report them',
+                    'Click links to investigate', 'Forward to friends'
+                ], correct: 0 },
+            { question: 'What is the safest way to backup data?', options: ['Regular automated backups',
+                    'Manual backups', 'No backups'
+                ], correct: 0 },
+            { question: 'What is the best way to secure home WiFi?', options: [
+                    'Use WPA2/WPA3 and strong password', 'No password', 'Use WEP'
+                ], correct: 0 },
+            { question: 'Should you use the same password for multiple accounts?', options: ['No, use unique passwords',
+                    'Yes, it\'s easier', 'Sometimes'
+                ], correct: 0 },
+            { question: 'What is a password manager?', options: ['Tool to store and manage passwords',
+                    'A type of malware', 'A firewall'
+                ], correct: 0 },
+            { question: 'What should you do when you receive a suspicious call?', options: [
+                    'Verify the caller\'s identity', 'Give them information', 'Hang up immediately'
+                ], correct: 0 },
+            { question: 'Is it safe to use public computers for banking?', options: ['No, use private devices',
+                    'Yes, always', 'Sometimes'
+                ], correct: 0 },
+            { question: 'What is the purpose of regular software updates?', options: ['Fix security vulnerabilities',
+                    'Make software slower', 'No purpose'
+                ], correct: 0 },
+            { question: 'What is the golden rule of cybersecurity?', options: ['Always verify and trust no one',
+                    'Trust everyone', 'Use easy passwords'
+                ], correct: 0 },
+        ];
+
+        // ============================================
+        // TIME
+        // ============================================
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('currentTime').textContent = now.toTimeString().split(' ')[0];
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // ============================================
+        // PAGE SWITCHING
+        // ============================================
+        function switchPage(page) {
+            AudioSystem.playClick();
+
+            document.querySelectorAll('.page-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(`page-${page}`).classList.add('active');
+
+            document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+            document.querySelector(`.nav-tab[data-page="${page}"]`).classList.add('active');
+
+            const names = {
+                'overview': 'Overview',
+                'ciatriad': 'CIA Triad',
+                'risk': 'Risk Assessment',
+                'network': 'Network',
+                'tools': 'Security Tools',
+                'attacks': 'Attack Types',
+                'quiz': 'Quiz',
+                'labs': 'Labs'
+            };
+            document.getElementById('breadcrumbText').textContent = names[page] || page;
+        }
+
+        // ============================================
+        // VPN
+        // ============================================
+        function changeVPN() {
+            const select = document.getElementById('vpnSelect');
+            const status = document.getElementById('vpnStatus');
+            const country = select.value;
+            state.vpn = country;
+            const names = { 'Egypt': '🇪🇬 Egypt', 'USA': '🇺🇸 USA', 'UK': '🇬🇧 UK',
+                'Germany': '🇩🇪 Germany', 'UAE': '🇦🇪 UAE', 'Turkey': '🇹🇷 Turkey' };
+            status.textContent = `VPN: ${names[country]}`;
+            AudioSystem.playClick();
+        }
+
+        // ============================================
+        // CIA TRIAD
+        // ============================================
+        function toggleCIA(type) {
+            AudioSystem.playClick();
+            const explanation = document.getElementById('ciaExplanation');
+            const content = {
+                'confidentiality': { title: '🔐 Confidentiality',
+                    desc: 'Confidentiality ensures that sensitive information is only accessible to authorized users. This is achieved through encryption, access controls, and authentication mechanisms. Examples include passwords, bank data, and personal information.' },
+                'integrity': { title: '✅ Integrity',
+                    desc: 'Integrity ensures that data remains accurate and unmodified. This is achieved through hashing, digital signatures, and checksums. Any unauthorized modification breaks integrity and can be detected.' },
+                'availability': { title: '⏰ Availability',
+                    desc: 'Availability ensures that systems and services are accessible when needed. This is achieved through redundancy, load balancing, and disaster recovery plans. DDoS attacks target availability.' }
+            };
+            const info = content[type];
+            if (info) {
+                explanation.innerHTML =
+                    `<div class="explanation-content"><i class="fas fa-info-circle" style="color:#00d4ff;font-size:1.5rem;"></i><div><h4>${info.title}</h4><p>${info.desc}</p></div></div>`;
+            }
+        }
+
+        function togglePassword() {
+            AudioSystem.playClick();
+            const display = document.getElementById('passwordDisplay');
+            const status = document.getElementById('confidentialityStatus');
+            if (state.passwordVisible) {
+                display.textContent = '••••••••';
+                status.innerHTML = '<span class="status-protected">🔒 Protected</span>';
+                state.passwordVisible = false;
+            } else {
+                display.textContent = 'MySecurePass123!';
+                status.innerHTML = '<span class="status-exposed">⚠️ Exposed!</span>';
+                state.passwordVisible = true;
+            }
+        }
+
+        function modifyFile() {
+            AudioSystem.playClick();
+            const hash = document.getElementById('fileHash');
+            const status = document.getElementById('integrityStatus');
+            if (!state.fileModified) {
+                hash.textContent = 'f7e8d9c0b1a2 🔴';
+                hash.style.color = '#f87171';
+                status.innerHTML = '<span class="status-broken">❌ Integrity Broken!</span>';
+                state.fileModified = true;
+            } else {
+                hash.textContent = 'a1b2c3d4e5f6';
+                hash.style.color = '#60a5fa';
+                status.innerHTML = '<span class="status-verified">✅ Verified</span>';
+                state.fileModified = false;
+            }
+        }
+
+        function simulateDowntime() {
+            AudioSystem.playClick();
+            const display = document.getElementById('uptimeValue');
+            const status = document.getElementById('availabilityStatus');
+            display.textContent = '87.23% ⚠️';
+            display.style.color = '#f87171';
+            status.innerHTML = '<span class="status-offline">❌ Under Attack!</span>';
+            setTimeout(() => {
+                display.textContent = '99.99%';
+                display.style.color = '#34d399';
+                status.innerHTML = '<span class="status-online">✅ Online</span>';
+            }, 3000);
+        }
+
+        // ============================================
+        // RISK ASSESSMENT
+        // ============================================
+        function selectAsset(asset) {
+            AudioSystem.playClick();
+            state.selectedAsset = asset;
+            document.querySelectorAll('.asset-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector(`.asset-btn[onclick="selectAsset('${asset}')"]`).classList.add('active');
+            const names = { 'customer-data': '📊 Customer Data (Critical Asset)', 'server': '🖥️ Server (High Value)',
+                'website': '🌐 Website (Medium Value)', 'accounts': '👤 User Accounts (High Value)' };
+            document.getElementById('selectedAssetDisplay').innerHTML = names[asset] || 'Selected asset';
+            calculateRisk();
+        }
+
+        function toggleThreat(threat) {
+            AudioSystem.playClick();
+            if (state.selectedThreats.includes(threat)) {
+                state.selectedThreats = state.selectedThreats.filter(t => t !== threat);
+                document.querySelector(`.threat-btn[onclick="toggleThreat('${threat}')"]`).classList.remove('active');
+            } else {
+                state.selectedThreats.push(threat);
+                document.querySelector(`.threat-btn[onclick="toggleThreat('${threat}')"]`).classList.add('active');
+            }
+            updateThreatDisplay();
+            calculateRisk();
+        }
+
+        function toggleVuln(vuln) {
+            AudioSystem.playClick();
+            if (state.selectedVulns.includes(vuln)) {
+                state.selectedVulns = state.selectedVulns.filter(v => v !== vuln);
+                document.querySelector(`.vuln-btn[onclick="toggleVuln('${vuln}')"]`).classList.remove('active');
+            } else {
+                state.selectedVulns.push(vuln);
+                document.querySelector(`.vuln-btn[onclick="toggleVuln('${vuln}')"]`).classList.add('active');
+            }
+            updateVulnDisplay();
+            calculateRisk();
+        }
+
+        function updateThreatDisplay() {
+            const names = { 'hacker': '🦹 Hacker', 'virus': '🦠 Virus', 'malware': '🐛 Malware', 'ddos': '💥 DDoS',
+                'phishing': '🎣 Phishing' };
+            const display = state.selectedThreats.map(t => names[t]).join(', ') || 'No threats selected';
+            document.getElementById('selectedThreatsDisplay').innerHTML = display;
+        }
+
+        function updateVulnDisplay() {
+            const names = { 'weak-pass': '🔑 Weak Password', 'old-software': '📦 Old Software',
+                'no-firewall': '🔥 No Firewall', 'open-ports': '🚪 Open Ports', 'no-encryption': '🔓 No Encryption' };
+            const display = state.selectedVulns.map(v => names[v]).join(', ') || 'No vulnerabilities selected';
+            document.getElementById('selectedVulnsDisplay').innerHTML = display;
+        }
+
+        function calculateRisk() {
+            const assetValues = { 'customer-data': 10, 'server': 8, 'website': 5, 'accounts': 9 };
+            const threatValues = { 'hacker': 8, 'virus': 5, 'malware': 7, 'ddos': 9, 'phishing': 6 };
+            const vulnValues = { 'weak-pass': 8, 'old-software': 7, 'no-firewall': 9, 'open-ports': 6,
+                'no-encryption': 8 };
+            const assetValue = state.selectedAsset ? assetValues[state.selectedAsset] || 5 : 0;
+            const threatSum = state.selectedThreats.reduce((sum, t) => sum + (threatValues[t] || 5), 0);
+            const vulnSum = state.selectedVulns.reduce((sum, v) => sum + (vulnValues[v] || 5), 0);
+            const maxThreat = state.selectedThreats.length * 9 || 1;
+            const maxVuln = state.selectedVulns.length * 9 || 1;
+            const threatAvg = threatSum / maxThreat;
+            const vulnAvg = vulnSum / maxVuln;
+            state.riskScore = Math.min(Math.round((assetValue / 10) * threatAvg * vulnAvg * 100), 100);
+            document.getElementById('riskMeterFill').style.width = state.riskScore + '%';
+            document.getElementById('riskScoreDisplay').textContent = state.riskScore;
+            const message = document.getElementById('riskMessage');
+            const indicator = document.getElementById('riskIndicator');
+            if (state.riskScore === 0 || !state.selectedAsset) {
+                message.textContent = 'Select an asset, threats, and vulnerabilities to calculate risk';
+                message.style.color = '#6b7280';
+                indicator.innerHTML = '<span class="level-text" style="color:#6b7280;">No Data</span>';
+            } else if (state.riskScore < 30) {
+                message.textContent = '🟢 Low Risk - Security posture is good';
+                message.style.color = '#34d399';
+                indicator.innerHTML = '<span class="level-text" style="color:#34d399;">🟢 LOW</span>';
+            } else if (state.riskScore < 60) {
+                message.textContent = '🟡 Medium Risk - Some improvements needed';
+                message.style.color = '#fbbf24';
+                indicator.innerHTML = '<span class="level-text" style="color:#fbbf24;">🟡 MEDIUM</span>';
+            } else if (state.riskScore < 80) {
+                message.textContent = '🟠 High Risk - Immediate attention required!';
+                message.style.color = '#f97316';
+                indicator.innerHTML = '<span class="level-text" style="color:#f97316;">🟠 HIGH</span>';
+            } else {
+                message.textContent = '🔴 Critical Risk - Urgent action needed!';
+                message.style.color = '#f87171';
+                indicator.innerHTML = '<span class="level-text" style="color:#f87171;">🔴 CRITICAL</span>';
+            }
+        }
+
+        // ============================================
+        // NETWORK
+        // ============================================
+        function explainNetwork(component) {
+            AudioSystem.playClick();
+            const explanations = {
+                'external': { title: '🌐 External Network (Internet)',
+                    desc: 'This is the untrusted network outside your organization. It contains threats like hackers, malware, and DDoS attacks. 🔴 HIGH RISK - Always treat external traffic as untrusted.' },
+                'firewall1': { title: '🛡️ Edge Firewall (Packet Filtering)',
+                    desc: 'The first line of defense. Uses Access Control Lists (ACL) to filter traffic based on IP addresses, ports, and protocols. Blocks known malicious traffic before it reaches internal systems.' },
+                'dmz': { title: '🟡 DMZ (Demilitarized Zone)',
+                    desc: 'A neutral zone between internal and external networks. Hosts public services like Web, Mail, and DNS servers. If compromised, the internal network remains protected. 🟡 MEDIUM SECURITY' },
+                'firewall2': { title: '🛡️ Internal Firewall (Stateful)',
+                    desc: 'Advanced firewall that tracks active connections (Stateful Inspection). Monitors the state of connections - SrcIP, DstIP, SrcPort, DstPort, Flags, SEQ#, ACK#. Makes smarter security decisions.' },
+                'internal': { title: '🔒 Internal Network',
+                    desc: 'The trusted network containing employees, databases, and sensitive data. Protected by multiple layers of security. 🔒 HIGH SECURITY - Strict access controls and monitoring in place.' }
+            };
+            const info = explanations[component];
+            if (info) {
+                document.getElementById('networkExplanation').innerHTML =
+                    `<div class="explanation-content"><i class="fas fa-info-circle" style="color:#00d4ff;font-size:1.5rem;"></i><div><h4>${info.title}</h4><p>${info.desc}</p></div></div>`;
+            }
+        }
+
+        // ============================================
+        // SECURITY TOOLS
+        // ============================================
+        function runPortScan() {
+            AudioSystem.playClick();
+            const results = document.getElementById('portResults');
+            const target = document.getElementById('scanTarget')?.value || '10.0.1.5';
+            const allPorts = [
+                { num: 21, name: 'FTP', status: 'closed' },
+                { num: 22, name: 'SSH', status: 'open' },
+                { num: 23, name: 'Telnet', status: 'closed' },
+                { num: 25, name: 'SMTP', status: 'filtered' },
+                { num: 53, name: 'DNS', status: 'open' },
+                { num: 80, name: 'HTTP', status: 'open' },
+                { num: 443, name: 'HTTPS', status: 'open' },
+                { num: 445, name: 'SMB', status: 'filtered' },
+                { num: 3306, name: 'MySQL', status: 'closed' },
+                { num: 3389, name: 'RDP', status: 'closed' }
+            ];
+            results.innerHTML = `<div class="port-item" style="color:#fbbf24;">🔍 Scanning ${target} ...</div>`;
+            let count = 0;
+            const shuffled = allPorts.sort(() => Math.random() - 0.5);
+            const interval = setInterval(() => {
+                if (count >= 8) { clearInterval(interval);
+                    results.innerHTML +=
+                        `<div class="port-item" style="color:#34d399;">✅ Scan Complete - 4 open ports found</div>`; return; }
+                const port = shuffled[count];
+                const statusLabels = { open: '<span style="color:#34d399;">OPEN</span>',
+                    closed: '<span style="color:#6b7280;">CLOSED</span>',
+                    filtered: '<span style="color:#fbbf24;">FILTERED</span>' };
+                const div = document.createElement('div');
+                div.className = 'port-item';
+                div.innerHTML = `<span>Port ${port.num} (${port.name}) - ${statusLabels[port.status]}</span>`;
+                results.appendChild(div);
+                count++;
+            }, 400);
+        }
+
+        function toggleSniffer() {
+            AudioSystem.playClick();
+            const log = document.getElementById('packetLog');
+            const btn = document.getElementById('snifferBtnText');
+            if (state.isSniffing) { clearInterval(state.sniffInterval);
+                state.isSniffing = false;
+                btn.textContent = 'Start'; return; }
+            state.isSniffing = true;
+            btn.textContent = 'Stop';
+            const srcIPs = ['192.168.1.100', '192.168.1.101', '10.0.0.5', '172.16.0.10', '10.0.3.15'];
+            const dstIPs = ['8.8.8.8', '1.1.1.1', '10.0.1.5', '10.0.0.1', '203.0.113.5'];
+            const protocols = ['TCP', 'UDP', 'ICMP'];
+            const infos = ['HTTP GET', 'DNS Query', 'SSH Connection', 'HTTPS', 'FTP Transfer', 'Email'];
+            log.innerHTML = '<div class="packet-entry"><span class="time">[--:--:--]</span> Capturing packets...</div>';
+            state.sniffInterval = setInterval(() => {
+                const src = srcIPs[Math.floor(Math.random() * srcIPs.length)];
+                const dst = dstIPs[Math.floor(Math.random() * dstIPs.length)];
+                const proto = protocols[Math.floor(Math.random() * protocols.length)];
+                const info = infos[Math.floor(Math.random() * infos.length)];
+                const time = new Date().toTimeString().split(' ')[0];
+                const entry = document.createElement('div');
+                entry.className = 'packet-entry';
+                entry.innerHTML =
+                    `<span class="time">[${time}]</span> <span style="color:#60a5fa;">${src}</span> → <span style="color:#f472b6;">${dst}</span> <span style="color:#fbbf24;">${proto}</span> ${info}`;
+                log.appendChild(entry);
+                while (log.children.length > 50) { log.removeChild(log.firstChild); }
+                log.scrollTop = log.scrollHeight;
+            }, 600);
+        }
+
+        function clearPackets() {
+            AudioSystem.playClick();
+            if (state.isSniffing) { clearInterval(state.sniffInterval);
+                state.isSniffing = false;
+                document.getElementById('snifferBtnText').textContent = 'Start'; }
+            const log = document.getElementById('packetLog');
+            if (log) { log.innerHTML = '<div class="packet-entry"><span class="time">[--:--:--]</span> Log cleared</div>'; }
+        }
+
+        function addFirewallRule() {
+            AudioSystem.playClick();
+            const container = document.getElementById('firewallRules');
+            if (!container) return;
+            const ports = ['21 (FTP)', '25 (SMTP)', '110 (POP3)', '143 (IMAP)', '3306 (MySQL)', '3389 (RDP)'];
+            const port = ports[Math.floor(Math.random() * ports.length)];
+            const action = Math.random() > 0.4 ? 'allow' : 'deny';
+            const label = action === 'allow' ? 'Allow' : 'Block';
+            const tag = document.createElement('span');
+            tag.className = `rule-tag ${action}`;
+            tag.innerHTML =
+                `<i class="fas ${action === 'allow' ? 'fa-check' : 'fa-times'}"></i> ${label} ${port} <span class="close" onclick="removeRule(this)">×</span>`;
+            container.appendChild(tag);
+        }
+
+        function removeRule(el) { AudioSystem.playClick();
+            el.parentElement.remove(); }
+
+        function toggleProxy() {
+            AudioSystem.playClick();
+            const table = document.getElementById('stateTable');
+            if (table.innerHTML.includes('Proxy Enabled')) {
+                table.innerHTML = `<div>📋 State Table: 5 active connections</div>`;
+            } else {
+                table.innerHTML =
+                    `<div>📋 State Table: 5 active connections (Proxy Enabled)</div><div style="color:#a78bfa;font-size:0.5rem;">Internal: 10.0.3.10 → External: 203.0.113.5</div>`;
+            }
+        }
+
+        function simulateIDSAlert() {
+            AudioSystem.playClick();
+            const container = document.getElementById('idsAlerts');
+            if (!container) return;
+            const attacks = [{ name: 'SQL Injection', icon: 'fa-database', severity: 'critical' }, { name: 'Brute Force',
+                    icon: 'fa-key', severity: 'critical' }, { name: 'Port Scan', icon: 'fa-search',
+                    severity: 'medium' }, { name: 'DDoS Attack', icon: 'fa-network-wired', severity: 'critical' }];
+            const attack = attacks[Math.floor(Math.random() * attacks.length)];
+            const isBlocked = Math.random() > 0.3;
+            const labels = { critical: 'Critical', high: 'High', medium: 'Medium' };
+            const alert = document.createElement('div');
+            alert.className = `ids-alert ${attack.severity}`;
+            alert.innerHTML =
+                `<i class="alert-icon fas ${attack.icon}"></i><span>${isBlocked ? '🛡️' : '🚨'} ${attack.name} ${isBlocked ? 'Blocked' : 'Detected'}</span><span class="badge ${attack.severity}">${labels[attack.severity]}</span>${isBlocked ? `<span class="badge" style="background:#34d399;color:#0b0e17;">IPS Blocked</span>` : ''}`;
+            container.prepend(alert);
+            while (container.children.length > 10) { container.removeChild(container.lastChild); }
+        }
+
+        function clearAlerts() {
+            AudioSystem.playClick();
+            const container = document.getElementById('idsAlerts');
+            if (container) {
+                container.innerHTML =
+                    `<div class="ids-alert" style="background:#0f1729;border-left-color:#3b4a62;"><i class="alert-icon fas fa-check-circle" style="color:#34d399;"></i><span>✅ All alerts cleared - System Normal</span></div>`;
+            }
+        }
+
+        // ============================================
+        // ATTACKS
+        // ============================================
+        const attackData = {
+            'social': { name: 'Social Engineering', icon: '👤',
+                desc: 'Social engineering is the manipulation of people to reveal confidential information or perform actions that compromise security.',
+                impact: 'High - Data breach, credential theft',
+                prevention: 'Security awareness training, Multi-factor authentication, Verify requests through separate channels',
+                example: 'An attacker calls pretending to be IT support and asks for your password.' },
+            'spoofing': { name: 'Spoofing (Masquerading)', icon: '🎭',
+                desc: 'Spoofing involves faking identity (MAC address, IP address, email, or application) to gain unauthorized access or launch attacks.',
+                impact: 'Medium-High - Unauthorized access, Man-in-the-Middle attacks',
+                prevention: 'MAC filtering, IP verification, Certificate validation, Email authentication (SPF/DKIM)',
+                example: 'An attacker changes their MAC address to match an authorized device on the network.' },
+            'rogue': { name: 'Rogue Access Point', icon: '📡',
+                desc: 'A Rogue Access Point is an unauthorized Wi-Fi access point set up by an attacker to intercept network traffic.',
+                impact: 'High - Data interception, Man-in-the-Middle attacks',
+                prevention: 'Wi-Fi monitoring, Regular security audits, 802.1X authentication',
+                example: 'An attacker sets up a fake Wi-Fi hotspot with a name similar to the legitimate network.' },
+            'bruteforce': { name: 'Brute Force Attack', icon: '🔑',
+                desc: 'Brute Force attacks systematically try all possible password combinations to gain access to systems or accounts.',
+                impact: 'Critical - Account compromise, Data breach',
+                prevention: 'Strong passwords (12+ characters), Account lockout after failed attempts, Two-Factor Authentication',
+                example: 'Using automated tools to try millions of passwords against a login page.' },
+            'virus': { name: 'Virus', icon: '🦠',
+                desc: 'A virus is a type of malware that attaches itself to legitimate programs and replicates when the program runs. It infects a single device.',
+                impact: 'Medium - System damage, Data loss',
+                prevention: 'Antivirus software, Email filtering, User education, Regular scans',
+                example: 'A malicious macro in a Word document that executes when the file is opened.' },
+            'worm': { name: 'Worm', icon: '🐛',
+                desc: 'A worm is a self-replicating malware that spreads across networks without needing a host program. It can infect multiple devices.',
+                impact: 'High - Network-wide infection, Bandwidth consumption',
+                prevention: 'Network segmentation, Regular patching, IDS/IPS, Firewall rules',
+                example: 'The Morris worm (1988) spread across the internet, infecting thousands of computers.' },
+            'trojan': { name: 'Trojan Horse', icon: '🐴',
+                desc: 'A Trojan horse is malware that disguises itself as legitimate software to trick users into installing it.',
+                impact: 'High - Backdoor access, Data theft',
+                prevention: 'Application whitelisting, Code signing verification, User awareness training',
+                example: 'A fake antivirus program that actually installs malware when downloaded.' },
+            'ransomware': { name: 'Ransomware', icon: '💰',
+                desc: 'Ransomware encrypts files and demands payment (ransom) for the decryption key. It\'s one of the most dangerous malware types.',
+                impact: 'Critical - Data loss, Financial loss',
+                prevention: 'Regular backups (offline), Email filtering, Network segmentation, User education',
+                example: 'WannaCry ransomware attack (2017) affected 150+ countries and caused billions in losses.' },
+            'ddos': { name: 'DDoS Attack', icon: '💥',
+                desc: 'Distributed Denial of Service (DDoS) attacks overwhelm servers with massive traffic, causing service disruption.',
+                impact: 'Critical - Service downtime, Financial loss',
+                prevention: 'Load balancers, Rate limiting, CDN services, DDoS protection services',
+                example: 'Attackers use a botnet of compromised devices to flood a website with requests.' },
+            'phishing': { name: 'Phishing', icon: '📧',
+                desc: 'Phishing attacks use fake emails or websites that impersonate legitimate entities to steal credentials or financial information.',
+                impact: 'High - Credential theft, Data breach',
+                prevention: 'Email filtering, User awareness training, Multi-factor authentication, URL verification',
+                example: 'An email that appears to be from your bank asking you to verify your account.' }
+        };
+
+        function showAttack(type) {
+            AudioSystem.playClick();
+            const detail = document.getElementById('attackDetail');
+            const attack = attackData[type];
+            if (!attack) { detail.innerHTML =
+                `<div class="attack-detail-placeholder"><h4>❌ Attack not found</h4></div>`; return; }
+            detail.innerHTML = `
+            <div style="display:flex;align-items:center;gap:15px;margin-bottom:12px;">
+              <span style="font-size:2.5rem;">${attack.icon}</span>
+              <h4 style="color:#f87171;font-size:1.2rem;">${attack.name}</h4>
+            </div>
+            <p style="color:#b0c9e8;margin-bottom:10px;">${attack.desc}</p>
+            <div style="background:var(--bg-primary);padding:12px;border-radius:var(--radius);margin-bottom:8px;">
+              <strong style="color:#fbbf24;">Impact:</strong> <span style="color:#b0c9e8;">${attack.impact}</span>
+            </div>
+            <div style="background:var(--bg-primary);padding:12px;border-radius:var(--radius);margin-bottom:8px;">
+              <strong style="color:#34d399;">Prevention:</strong> <span style="color:#b0c9e8;">${attack.prevention}</span>
+            </div>
+            <div style="background:var(--bg-primary);padding:12px;border-radius:var(--radius);">
+              <strong style="color:#60a5fa;">Example:</strong> <span style="color:#b0c9e8;">${attack.example}</span>
+            </div>
+          `;
+        }
+
+        // ============================================
+        // QUIZ SYSTEM
+        // ============================================
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function initQuiz() {
+            const shuffled = shuffleArray([...allQuestions]);
+            state.quizQuestions = shuffled.slice(0, 20);
+            state.quizIndex = 0;
+            state.quizScore = 0;
+            state.quizTotal = state.quizQuestions.length;
+            showQuizQuestion(0);
+        }
+
+        function showQuizQuestion(index) {
+            if (index >= state.quizQuestions.length) { showQuizResult(); return; }
+            const q = state.quizQuestions[index];
+            document.getElementById('quizQuestion').textContent = q.question;
+            const container = document.getElementById('quizOptions');
+            container.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-btn';
+                btn.textContent = `${String.fromCharCode(65 + i)}) ${opt}`;
+                btn.onclick = () => answerQuiz(i);
+                container.appendChild(btn);
+            });
+            document.getElementById('quizResult').innerHTML = '';
+            document.getElementById('quizScore').textContent = state.quizScore;
+            document.getElementById('quizTotal').textContent = state.quizTotal;
+        }
+
+        function answerQuiz(answer) {
+            const q = state.quizQuestions[state.quizIndex];
+            const btns = document.querySelectorAll('.quiz-btn');
+            btns.forEach((btn, i) => {
+                if (i === q.correct) btn.classList.add('correct');
+                if (i === answer && answer !== q.correct) btn.classList.add('wrong');
+                btn.style.cursor = 'default';
+                btn.onclick = null;
+            });
+            const result = document.getElementById('quizResult');
+            if (answer === q.correct) {
+                result.innerHTML = '<span style="color:#34d399;">✅ Correct! Well done! 🎉</span>';
+                state.quizScore++;
+                AudioSystem.playSuccess();
+            } else {
+                result.innerHTML = `<span style="color:#f87171;">❌ Incorrect. The correct answer is: ${q.options[q.correct]}</span>`;
+                AudioSystem.playFail();
+            }
+            document.getElementById('quizScore').textContent = state.quizScore;
+        }
+
+        function nextQuizQuestion() {
+            AudioSystem.playClick();
+            state.quizIndex++;
+            if (state.quizIndex >= state.quizQuestions.length) { showQuizResult(); } else { showQuizQuestion(state
+                    .quizIndex); }
+        }
+
+        function showQuizResult() {
+            const passed = state.quizScore >= (state.quizTotal * 0.7);
+            const overlay = document.getElementById('quizResultOverlay');
+            const icon = document.getElementById('resultIcon');
+            const title = document.getElementById('resultTitle');
+            const message = document.getElementById('resultMessage');
+            if (passed) {
+                icon.textContent = '🎉';
+                title.textContent = 'Congratulations!';
+                message.textContent =
+                    `You passed! Score: ${state.quizScore}/${state.quizTotal} (${Math.round(state.quizScore/state.quizTotal*100)}%)`;
+                title.style.color = '#34d399';
+                AudioSystem.playSuccess();
+            } else {
+                icon.textContent = '😢';
+                title.textContent = 'Better Luck Next Time!';
+                message.textContent =
+                    `Score: ${state.quizScore}/${state.quizTotal} (${Math.round(state.quizScore/state.quizTotal*100)}%) - Keep learning!`;
+                title.style.color = '#f87171';
+                AudioSystem.playFail();
+            }
+            overlay.classList.add('show');
+        }
+
+        function closeQuizResult() {
+            document.getElementById('quizResultOverlay').classList.remove('show');
+            initQuiz();
+        }
+
+        // ============================================
+        // ENCRYPTION DEMO
+        // ============================================
+        function runEncryption() {
+            AudioSystem.playClick();
+            const input = document.getElementById('plainText');
+            const plainDisplay = document.getElementById('plainDisplay');
+            const cipherDisplay = document.getElementById('cipherDisplay');
+            const text = input.value || 'Hello World';
+            plainDisplay.textContent = text;
+            const shift = 3;
+            let cipher = '';
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                if (char.match(/[a-z]/i)) {
+                    const code = text.charCodeAt(i);
+                    if (code >= 65 && code <= 90) { cipher += String.fromCharCode(((code - 65 + shift) % 26) + 65); } else if (
+                        code >= 97 && code <= 122) { cipher += String.fromCharCode(((code - 97 + shift) % 26) + 97); }
+                } else { cipher += char; }
+            }
+            cipherDisplay.textContent = cipher;
+        }
+
+        // ============================================
+        // WIFI SECURITY
+        // ============================================
+        function testWifi(method) {
+            AudioSystem.playClick();
+            const result = document.getElementById('wifiResult');
+            const methods = {
+                'WEP': { status: '🔴 INSECURE',
+                    desc: 'WEP uses RC4 with a static 104-bit key. Can be cracked in minutes using tools like Aircrack-ng. NEVER use WEP.',
+                    color: '#f87171' },
+                'WPA1': { status: '🟡 WEAK',
+                    desc: 'WPA1 uses RC4 + TKIP. Vulnerable to KRACK attacks and dictionary attacks on the Pre-Shared Key. Avoid using.',
+                    color: '#fbbf24' },
+                'WPA2': { status: '🟢 SECURE',
+                    desc: 'WPA2 uses AES + CCMP for strong encryption. Used by most modern networks. Still vulnerable to KRACK if not patched.',
+                    color: '#34d399' },
+                'WPA3': { status: '🟢 SECURE',
+                    desc: 'WPA3 uses AES-GCM + SAE for the highest security. Protects against offline dictionary attacks. Recommended for new networks.',
+                    color: '#34d399' }
+            };
+            const info = methods[method];
+            result.innerHTML =
+                `<div style="padding:4px;"><h4 style="color:${info.color};">${method} - ${info.status}</h4><p style="color:#b0c9e8;margin:6px 0;">${info.desc}</p></div>`;
+        }
+
+        // ============================================
+        // INIT
+        // ============================================
+        function init() {
+            updateTime();
+            initQuiz();
+            // Expose functions globally
+            window.switchPage = switchPage;
+            window.changeVPN = changeVPN;
+            window.toggleCIA = toggleCIA;
+            window.togglePassword = togglePassword;
+            window.modifyFile = modifyFile;
+            window.simulateDowntime = simulateDowntime;
+            window.selectAsset = selectAsset;
+            window.toggleThreat = toggleThreat;
+            window.toggleVuln = toggleVuln;
+            window.explainNetwork = explainNetwork;
+            window.runPortScan = runPortScan;
+            window.toggleSniffer = toggleSniffer;
+            window.clearPackets = clearPackets;
+            window.addFirewallRule = addFirewallRule;
+            window.removeRule = removeRule;
+            window.toggleProxy = toggleProxy;
+            window.simulateIDSAlert = simulateIDSAlert;
+            window.clearAlerts = clearAlerts;
+            window.showAttack = showAttack;
+            window.answerQuiz = answerQuiz;
+            window.nextQuizQuestion = nextQuizQuestion;
+            window.runEncryption = runEncryption;
+            window.testWifi = testWifi;
+            window.closeQuizResult = closeQuizResult;
+        }
+
+        init();
+        console.log('🔐 Cyber Security Virtual Lab Loaded!');
+    </script>
+
+</body>
+</html>

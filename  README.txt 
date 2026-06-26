@@ -1,0 +1,51 @@
+============================================
+🛡️ CyberShield - Real Security Dashboard
+============================================
+
+📌 Project Description:
+A fully dynamic, real-time cybersecurity dashboard featuring:
+
+✅ Real device information (OS, Browser, Screen, Language)
+✅ Real IP address and geolocation
+✅ Real internet speed measurement (Download/Upload)
+✅ Active sites detection
+✅ Common port scanning
+✅ 3D globe with your real location
+✅ Interactive sounds (Click, Success, Warning)
+✅ Real-time updates
+
+📁 File Structure:
+----------------
+index.html          - Main page
+style.css           - Styles & animations
+script.js           - Main logic & sounds
+network-real.js     - Real network monitoring
+globe-real.js       - Real 3D location map
+README.txt          - This file
+
+🚀 How to Run:
+-------------
+1. Place all files in the same folder
+2. Open index.html in your browser
+3. Grant required permissions (location, internet)
+4. Enjoy real-time security analysis!
+
+🔧 Technologies Used:
+--------------------
+- Web Audio API (Sounds)
+- Geolocation API (Location)
+- Network Information API (Connection type)
+- Three.js (3D Globe)
+- ipapi.co (IP & location info)
+- ipify.org (IP address)
+- Cloudflare Speed Test (Speed measurement)
+
+⚠️ Notes:
+---------
+- Requires internet connection
+- Requires location permissions for accurate positioning
+- Some features depend on external APIs
+
+============================================
+Developed by CyberShield Team 🛡️
+============================================
